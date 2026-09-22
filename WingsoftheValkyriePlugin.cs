@@ -4,11 +4,14 @@ using HarmonyLib;
 namespace WingsoftheValkyrie
 {
     [BepInPlugin(PluginGUID, PluginName, PluginVersion)]
+    // Soft: only so that, when AzuExtendedPlayerInventory is installed, it has loaded before
+    // this plugin binds to its slot API (see AzuEpiCompat). Nothing is required of it.
+    [BepInDependency(AzuEpiCompat.Guid, BepInDependency.DependencyFlags.SoftDependency)]
     public class WingsoftheValkyriePlugin : BaseUnityPlugin
     {
         public const string PluginGUID = "wubarrk.wingsofthevalkyrie";
         public const string PluginName = "Wings of the Valkyrie";
-        public const string PluginVersion = "2.1.5";
+        public const string PluginVersion = "2.2.0";
 
         // ServerSync's minimum-version pin, deliberately NOT PluginVersion. Pinning the two
         // together means every build disconnects every player until they update, which is right
@@ -35,6 +38,7 @@ namespace WingsoftheValkyrie
             ModConfig.Init(Config);
             FlyingSkill.Register();
             WingsItem.Init();
+            WingsSlot.Init();
             FlightLogCommand.Register();
 
             harmony.PatchAll();
@@ -42,6 +46,9 @@ namespace WingsoftheValkyrie
             // Only meaningful after PatchAll: it asks Harmony what actually attached, rather
             // than trusting that it did. See FlyingSkill.VerifyPersistencePatch.
             FlyingSkill.VerifyPersistencePatch();
+
+            // Bound by name at runtime, only when that plugin is present.
+            AzuEpiCompat.Init(harmony);
 
             Log.LogInfo("Wings of the Valkyrie has loaded!");
         }

@@ -9,6 +9,8 @@ Four craftable tiers of glowing runic wings await — and with **2.0.0**, flight
 
 **2.1.4 gives the skill its memory back.** From 2.1.0 to 2.1.2 the game quietly discarded your Valkyrie Flight level every time it loaded your character. It keeps it again — and if you lost one along the way, there is now a console command to put it back. **Update the server and every client together**: a 2.1.4 server will not let those three builds connect, because a client that is still deleting its own player's levels is not something a server can protect anyone from.
 
+**2.2.0 lets the wings ride as a trinket.** Valheim 1.0 gave every Viking a trinket slot, and the wings can live there now instead of on your back — which leaves the back free for a real cape. Whether they may is the **server's** call (`WingsSlot`: automatic, the player's choice, trinket only, or back only), and the wings carry their full armour and resistances in either slot. See *Where the Wings Go* below.
+
 ---
 
 ## ⚠️ Upgrading
@@ -19,6 +21,8 @@ Four craftable tiers of glowing runic wings await — and with **2.0.0**, flight
 >
 > **Coming from 2.0.0?** Patch releases still talk to each other, so a 2.0.1 client will connect to a 2.0.0 server. It just won't fly by the same rules: the 2.0.1 balance knobs don't exist on a 2.0.0 server to be synced, so update both ends together if you want everyone earning the sky at the same rate.
 >
+> **Coming from 2.1.x?** Nothing in your config changes and nothing on your character is touched; one new section, `[9. Wing Slot]`, appears at its default (`Auto`). A 2.1.6 client still connects to a 2.2.0 server — it simply keeps its wings on its back and logs one line about a setting it does not know — but update the two together anyway, as always. If your server should behave exactly as before, set `WingsSlot` to `BackOnly`.
+
 > **Coming from 2.0.2?** Nothing in your config changes, and a 2.0.3 client still connects to a 2.0.2 server. One behaviour does change: transforming some other back item into the wings through **AzuExtendedPlayerInventory's vanity slots** used to hand over real flight. It no longer does — flight comes from the wings you actually have equipped, and from nothing else. Real wings worn *underneath* a vanity cape still fly exactly as they always have.
 >
 > **Coming from 2.0.3?** The boat fix is decided entirely on your own machine, so updating your game is enough — a 2.0.4 client behaves itself on a 2.0.2 or 2.0.3 server, with nothing to change at the server end. Shipmates still on an older build will keep opening their wings on the swell until they update too.
@@ -54,7 +58,7 @@ Four craftable tiers of glowing runic wings await — and with **2.0.0**, flight
 
 ## 🕹️ How to Fly — the 60-Second Saga
 
-1. **Craft wings and wear them** — they live in your cape slot.
+1. **Craft wings and wear them** — on your back, or in your trinket slot (see *Where the Wings Go*).
 2. **Jump while airborne** to unfurl. Falling fast unfurls them on its own — the wind refuses to waste a Viking.
 3. **Jump again to flap** and climb. Each beat costs stamina — and the higher tiers will not beat at all until your Valkyrie Flight is high enough to command them.
 4. **Look down to dive** — the steeper your gaze, the faster you fall upon your enemies. Level your eyes to stretch the glide.
@@ -118,6 +122,21 @@ The wings are the mod's own items now, not capes wearing new art, and they carry
 Upgrading demands a *higher* station than crafting — one level per quality step. That is why Crude and Troll wings ask for a level 2 workbench rather than level 3: a workbench tops out at level 5, and a floor of 3 would have put quality 4 permanently out of reach. Every one of these numbers is config.
 
 ---
+
+### 🎒 Where the Wings Go — Back or Trinket
+
+Valheim 1.0 added a **trinket slot** beside the cape slot. The wings can occupy either — and which one is a rule the **server** sets, because a pair worn as a trinket leaves the back free for a real cape, and whether a Feather Cape's slow fall or a Lox Cape's frost resistance may stack with wings is a balance decision, not a preference.
+
+| `WingsSlot` | What happens when you equip wings |
+| :--- | :--- |
+| `Auto` *(default)* | They go on your back — unless a cape is already there and the trinket slot is free, in which case they take the trinket slot and the cape stays. A trinket you are wearing is never displaced. |
+| `Either` | You choose. Set `PreferredWingsSlot` in your own config, or type `wov slot back` / `wov slot trinket` in the console (that also moves the pair you are wearing), or hold **Left Shift** (`AlternateSlotKey`) while equipping to send that one pair the other way. |
+| `TrinketOnly` | Always the trinket slot. |
+| `BackOnly` | Always your back — exactly how every version before 2.2.0 behaved. |
+
+Whatever the slot, **the wings are the same wings**: same armour, same resistances, same worn perks, same flight. The game itself does not count armour or resistances from the trinket slot, nor wear it down in combat, so the mod adds all of that back there — Dragon wings resist fire as a trinket exactly as they do on your back, and take their share of the hits. A pair remembers the slot it was last worn in, so logging in puts them back where you had them; and you only ever wear one pair — wings going into one slot take any wings out of the other.
+
+If an admin changes the rule while you are playing, wings sitting in a slot the new rule forbids are moved the next moment you are on the ground — never in mid-air. With AzuExtendedPlayerInventory the wings show up in whichever of its slots they occupy, and dragging them onto its trinket cell or its back cell chooses that slot, exactly as a click would — the mod teaches it that the wings belong in either, wherever the server's rule allows.
 
 ### 🦅 Tier Breakdown & Flight Stats
 
@@ -207,6 +226,7 @@ Your character keeps a saga of its own time in the air. Open the console and typ
 | `wov oddities` | The stranger corners: hours flown by night, times you ran dry of stamina mid-air, times the wings refused you, where you tend to land, which biomes you have crossed, and how long you have spent in each tier of wings |
 | `wov export` | Writes the server's flight statistics file out now (on a server or a solo world) |
 | `wov where` | Tells you where that file lives |
+| `wov slot` | Reports the server's wing-slot rule, your own preference, and where your wings are right now; `wov slot back` or `wov slot trinket` sets the preference and, where the rule allows, moves the pair you are wearing |
 
 The logbook rides along in your character save, so it survives worlds, servers and reinstalls, and every player keeps their own. It is a record of what you did, nothing more — no cheat, no advantage. Switch it off with `EnableFlightLog` if you would rather not be counted at all.
 
@@ -232,6 +252,8 @@ Everything binds to `BepInEx/config/wubarrk.wingsofthevalkyrie.cfg` — per-tier
 Two entries are worth knowing by name. `DamageModifiers` takes `Type:Modifier` pairs — `Fire:VeryResistant,Frost:Resistant` — over the usual damage types and Valheim's own modifier names. `UpgradeRequirements` is charged **per quality level**, so `Feathers:25` means 25 feathers for quality 2, 50 for quality 3 and 75 for quality 4. Set `[8. Wing Upgrades] MaxQuality` to `1` to switch upgrading off entirely.
 
 Want the old 2.0.0 feel back? Set `CeilingAtNovice` to `1` and every tier's `MinSkillToFlap` to `0`, and altitude and flapping stop being gated entirely.
+
+`[9. Wing Slot] WingsSlot` is the server's rule for which slot the wings occupy (`Auto`, `Either`, `TrinketOnly`, `BackOnly`) and is synced like every other gameplay entry; the two beside it, `PreferredWingsSlot` and `AlternateSlotKey`, are each player's own and are not.
 
 The logbook section (`7. Flight Logbook`) is deliberately **not** server-synced. Whether your own flights are recorded and whether they are shared with the server are yours to decide, and where a server keeps its statistics file is a property of that machine rather than a rule of the game.
 

@@ -18,9 +18,10 @@ namespace WingsoftheValkyrie
 
         private const string Help =
             "Wings of the Valkyrie. 'wov log' for your flight saga, 'wov oddities' for the strange corners of it, " +
-            "'wov export' to write the logbook out as JSON, 'wov where' for that file's path.";
+            "'wov export' to write the logbook out as JSON, 'wov where' for that file's path, " +
+            "'wov slot [back|trinket]' to see or choose which slot your wings go in.";
 
-        private static readonly List<string> Options = new List<string> { "log", "oddities", "export", "where" };
+        private static readonly List<string> Options = new List<string> { "log", "oddities", "export", "where", "slot" };
 
         public static void Register()
         {
@@ -82,8 +83,18 @@ namespace WingsoftheValkyrie
                     Print(args, "Your own saga lives on your character, not in that file.");
                     break;
 
+                case "slot":
+                {
+                    string wanted = args.Length > 2 ? args[2].ToLowerInvariant() : null;
+                    foreach (string line in WingsSlot.Command(player, wanted))
+                    {
+                        Print(args, line);
+                    }
+                    break;
+                }
+
                 default:
-                    Print(args, "Unknown option '" + subcommand + "'. Try: log, oddities, export, where.");
+                    Print(args, "Unknown option '" + subcommand + "'. Try: log, oddities, export, where, slot.");
                     break;
             }
         }

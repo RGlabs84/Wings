@@ -17,12 +17,18 @@ namespace WingsoftheValkyrie
     ///
     /// So we stop the attachment from ever being built. Nothing exists to re-enable, the cloth
     /// simulation never runs, and the dropped-item model is left untouched.
+    ///
+    /// AttachArmor is the one attachment path for every slot, so the prefix covers the wings
+    /// wherever they are worn: SetShoulderEquipped and SetTrinketEquipped both end in it. The
+    /// two postfixes are the safety net for each slot in turn.
     /// </summary>
     [HarmonyPatch]
     public static class CapeVisualPatch
     {
         private static readonly AccessTools.FieldRef<VisEquipment, List<GameObject>> ShoulderInstancesRef =
             ReflectionUtil.TryFieldRef<VisEquipment, List<GameObject>>("m_shoulderItemInstances");
+        private static readonly AccessTools.FieldRef<VisEquipment, List<GameObject>> TrinketInstancesRef =
+            ReflectionUtil.TryFieldRef<VisEquipment, List<GameObject>>("m_trinketItemInstances");
 
         [HarmonyPatch(typeof(VisEquipment), "AttachArmor")]
         [HarmonyPrefix]
@@ -45,9 +51,23 @@ namespace WingsoftheValkyrie
         [HarmonyPriority(Priority.Last)]
         public static void SetShoulderEquippedPostfix(VisEquipment __instance, int hash)
         {
-            if (ShoulderInstancesRef == null || !WingsItem.IsWingsHash(hash)) return;
+            HideInstances(ShoulderInstancesRef, __instance, hash);
+        }
 
-            var instances = ShoulderInstancesRef(__instance);
+        /// <summary>The same net under the trinket slot, which 2.2.0 let the wings occupy.</summary>
+        [HarmonyPatch(typeof(VisEquipment), "SetTrinketEquipped")]
+        [HarmonyPostfix]
+        [HarmonyPriority(Priority.Last)]
+        public static void SetTrinketEquippedPostfix(VisEquipment __instance, int hash)
+        {
+            HideInstances(TrinketInstancesRef, __instance, hash);
+        }
+
+        private static void HideInstances(AccessTools.FieldRef<VisEquipment, List<GameObject>> instancesRef, VisEquipment visEq, int hash)
+        {
+            if (instancesRef == null || !WingsItem.IsWingsHash(hash)) return;
+
+            var instances = instancesRef(visEq);
             if (instances == null) return;
 
             for (int i = 0; i < instances.Count; i++)

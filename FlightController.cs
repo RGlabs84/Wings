@@ -30,6 +30,11 @@ namespace WingsoftheValkyrie
                 if (vfx == null) vfx = __instance.gameObject.AddComponent<WingsoftheValkyrie.VFX.RuneWingVFX>();
 
                 bool isLocal = __instance == Player.m_localPlayer;
+
+                // A slot rule that changed under worn wings is applied here, before the frame
+                // reads the equipment, and only once the player is safely on the ground.
+                if (isLocal) WingsSlot.Tick(__instance);
+
                 string wingsName = isLocal
                     ? WingsItem.GetEquippedWingsName(__instance)   // our own equipment, never our costume
                     : ReadRemoteWings(__instance, vfx);            // what the owner says it is wearing

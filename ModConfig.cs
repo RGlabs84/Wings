@@ -80,6 +80,11 @@ namespace WingsoftheValkyrie
         public static SyncedConfigEntry<float> FlapForceBonusPerLevel { get; private set; }
         public static SyncedConfigEntry<float> FlapStaminaReductionPerLevel { get; private set; }
 
+        // Wing slot. The rule is the server's; the preference and the key are the player's.
+        public static SyncedConfigEntry<WingsSlotPolicy> SlotPolicy { get; private set; }
+        public static SyncedConfigEntry<WingsSlotChoice> PreferredWingsSlot { get; private set; }
+        public static SyncedConfigEntry<KeyboardShortcut> AlternateSlotKey { get; private set; }
+
         /// <summary>Everything one tier's config section holds. Bundling it keeps the four
         /// sections from drifting apart: a stat added here has to be given to every tier.</summary>
         public sealed class TierConfig
@@ -251,6 +256,23 @@ namespace WingsoftheValkyrie
                 "Extra flap lift per quality level above 1, as a fraction of the tier's flap force.", rangeFraction));
             FlapStaminaReductionPerLevel = Bind("8. Wing Upgrades", "FlapStaminaReductionPerLevel", 0.06f, new ConfigDescription(
                 "Flap stamina removed per quality level above 1, as a fraction of the tier's cost.", rangeFraction));
+
+            // Wing slot. Valheim 1.0 added a trinket slot beside the cape slot, and which of the
+            // two the wings occupy is a server rule -- it decides whether a cape can be worn with
+            // them -- while the choice inside that rule belongs to each player, so the preference
+            // and the key are deliberately NOT synced.
+            SlotPolicy = Bind("9. Wing Slot", "WingsSlot", WingsSlotPolicy.Auto, new ConfigDescription(
+                "Which equipment slot the wings occupy. Auto: your back, unless a cape is already there and the trinket slot is free. " +
+                "Either: each player chooses (PreferredWingsSlot, the AlternateSlotKey, or 'wov slot' in the console). " +
+                "TrinketOnly / BackOnly: that slot, no choice. The wings keep their full armour, resistances and stat modifiers in " +
+                "either slot; what the trinket slot buys is a real cape worn alongside them. Applies immediately: wings sitting in a " +
+                "slot the new rule forbids are moved the next time their wearer is on the ground."));
+            PreferredWingsSlot = Bind("9. Wing Slot", "PreferredWingsSlot", WingsSlotChoice.Back,
+                "Client only, and only while the server's WingsSlot is Either: the slot your wings go to when you equip them. " +
+                "Change it in-game with 'wov slot back' or 'wov slot trinket'.", synced: false);
+            AlternateSlotKey = Bind("9. Wing Slot", "AlternateSlotKey", new KeyboardShortcut(KeyCode.LeftShift),
+                "Client only, and only while the server's WingsSlot is Either: hold this while equipping wings to send that one " +
+                "pair to the slot you did NOT prefer.", synced: false);
 
             ConfigMigration.Finish(config, ConfigVersion);
         }
