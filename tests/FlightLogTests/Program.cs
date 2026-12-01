@@ -147,6 +147,13 @@ FlightLog.Flush(off, force: true);
 Check("with the logbook off nothing is written to the character", !off.m_customData.ContainsKey("wubarrk.wotv.flightlog"));
 ModConfig.EnableFlightLog.Value = true;
 
+var trainee = new FlightSaga();
+trainee.AddTierTime(WingsItem.TrainerName, 12.5);
+var traineeBack = FlightSaga.Deserialize(trainee.Serialize());
+Check("time on Trainer wings is counted as Trainer, not Crude",
+      trainee.TrainerSeconds == 12.5 && trainee.CrudeSeconds == 0);
+Check("Trainer time survives a save and load", traineeBack.TrainerSeconds == 12.5);
+
 // The stub carries its own copy of the plugin version, because pulling the real plugin class in
 // would drag BepInEx and Jotunn into a harness that deliberately runs without them. A copy drifts
 // silently -- and the version it stamps is published in `source` on every export, which is how the
@@ -189,7 +196,7 @@ try
           doc.RootElement.TryGetProperty("players", out var pl) && pl.EnumerateObject().Count() == 0);
     Check("empty export still carries generated_at / source / schema_version",
           doc.RootElement.TryGetProperty("generated_at", out _) &&
-          doc.RootElement.GetProperty("source").GetString() == "Wings of the Valkyrie 2.2.0" &&
+          doc.RootElement.GetProperty("source").GetString() == "Wings of the Valkyrie 2.3.0" &&
           doc.RootElement.GetProperty("schema_version").GetInt32() == 4);
     Check("empty export declares its write interval",
           doc.RootElement.GetProperty("intervals").GetProperty("write_seconds").GetInt32() == 60);
@@ -375,12 +382,13 @@ try
 
     // Flattened from one nested object, which the reader dropped from every multi-row listing
     // no matter which file it sat in. Four scalars are listable AND rankable.
-    Check("tier time is four flat scalars, not a nested object",
-          new[]{"tier_time_crude_seconds","tier_time_troll_seconds","tier_time_lox_seconds","tier_time_dragon_seconds"}
+    Check("tier time is five flat scalars, not a nested object",
+          new[]{"tier_time_trainer_seconds","tier_time_crude_seconds","tier_time_troll_seconds","tier_time_lox_seconds","tier_time_dragon_seconds"}
               .All(k => tiers.TryGetProperty(k, out _) && tiers.GetProperty(k).ValueKind == JsonValueKind.Number));
     Check("the old nested tier_time_seconds is gone", !tiers.TryGetProperty("tier_time_seconds", out _));
     Check("the tier split totals the overall flight time",
-          Math.Abs((tiers.GetProperty("tier_time_crude_seconds").GetDouble() +
+          Math.Abs((tiers.GetProperty("tier_time_trainer_seconds").GetDouble() +
+                    tiers.GetProperty("tier_time_crude_seconds").GetDouble() +
                     tiers.GetProperty("tier_time_troll_seconds").GetDouble() +
                     tiers.GetProperty("tier_time_lox_seconds").GetDouble() +
                     tiers.GetProperty("tier_time_dragon_seconds").GetDouble())

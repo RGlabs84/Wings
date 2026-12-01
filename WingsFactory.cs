@@ -7,7 +7,7 @@ using UnityEngine;
 namespace WingsoftheValkyrie
 {
     /// <summary>
-    /// Builds and registers the four wing items without Jotunn.
+    /// Builds and registers the wing items without Jotunn.
     ///
     /// The shape of this is dictated by three vanilla facts (see
     /// libs-Tools/VALHEIM-API-REFERENCE/01-ITEM-CLONING-AND-REGISTRATION.md):

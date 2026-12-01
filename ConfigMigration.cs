@@ -33,7 +33,9 @@ namespace WingsoftheValkyrie
         //       numbers are what MASTERY buys, with the skill bonus curves widened to match.
         //   3 = the 2.1.0 upgrade layout: wings became upgradable, which turned MinStationLevel
         //       into a gate on the whole upgrade path rather than just the craft.
-        public const int CurrentConfigVersion = 3;
+        //   4 = the 2.3.0 five-tier layout: the Trainer Wings took the entry slot and Crude was
+        //       reworked into a stronger, stamina-hungry tier above them.
+        public const int CurrentConfigVersion = 4;
 
         public sealed class Rebase
         {
@@ -105,6 +107,20 @@ namespace WingsoftheValkyrie
                 {
                     new Rebase { Section = "2. Crude Wings", Key = "MinStationLevel", OldDefaults = new[] { "3" } },
                     new Rebase { Section = "3. Troll Wings", Key = "MinStationLevel", OldDefaults = new[] { "3" } },
+                }
+            },
+            // 2.3.0 moved Crude up a step to make room for the Trainer Wings. Each slot lists
+            // every default Crude has ever shipped, because a v0 or v1 file reaches this step
+            // with its original value still in the snapshot and is not "customised" for it. The
+            // Trainer section and SkillXpMultiplier are new keys, so they need no rebase.
+            { 4, new[]
+                {
+                    new Rebase { Section = "2. Crude Wings", Key = "FlightCeiling", OldDefaults = new[] { "120", "130" } },
+                    new Rebase { Section = "2. Crude Wings", Key = "GlideSpeed", OldDefaults = new[] { "10", "8" } },
+                    new Rebase { Section = "2. Crude Wings", Key = "FlapForce", OldDefaults = new[] { "15", "11" } },
+                    new Rebase { Section = "2. Crude Wings", Key = "FlapStaminaCost", OldDefaults = new[] { "10", "16" } },
+                    new Rebase { Section = "2. Crude Wings", Key = "MinSkillToFlap", OldDefaults = new[] { "0" } },
+                    new Rebase { Section = "2. Crude Wings", Key = "Armor", OldDefaults = new[] { "2" } },
                 }
             }
         };

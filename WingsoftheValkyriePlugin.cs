@@ -11,7 +11,7 @@ namespace WingsoftheValkyrie
     {
         public const string PluginGUID = "wubarrk.wingsofthevalkyrie";
         public const string PluginName = "Wings of the Valkyrie";
-        public const string PluginVersion = "2.2.0";
+        public const string PluginVersion = "2.3.0";
 
         // ServerSync's minimum-version pin, deliberately NOT PluginVersion. Pinning the two
         // together means every build disconnects every player until they update, which is right
@@ -26,7 +26,11 @@ namespace WingsoftheValkyrie
         // file lives on the player's own machine there is nothing a server can do to prevent it
         // except refuse the connection until they have updated. Turning someone away at the door
         // is the smaller harm.
-        public const string SyncFloor = "2.1.4";
+        //
+        // 2.3.0 is the same kind: it adds a fifth item, WingsOf_Trainer. A client without that
+        // prefab cannot resolve it, so a pair dropped or carried near one is at risk of being
+        // lost. Refuse the older build rather than let it eat somebody's wings.
+        public const string SyncFloor = "2.3.0";
 
         private readonly Harmony harmony = new Harmony(PluginGUID);
 

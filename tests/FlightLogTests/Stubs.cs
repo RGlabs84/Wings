@@ -83,6 +83,7 @@ namespace WingsoftheValkyrie
 
     public static class WingsItem
     {
+        public const string TrainerName = "WingsOf_Trainer";
         public const string CrudeName = "WingsOf_Crude";
         public const string TrollName = "WingsOf_Troll";
         public const string LoxName = "WingsOf_Lox";
@@ -98,7 +99,7 @@ namespace WingsoftheValkyrie
     public static class WingsoftheValkyriePlugin
     {
         public const string PluginName = "Wings of the Valkyrie";
-        public const string PluginVersion = "2.2.0";
+        public const string PluginVersion = "2.3.0";
     }
 }
 

@@ -282,15 +282,17 @@ namespace WingsoftheValkyrie
         /// </summary>
         private static bool XpWillStick => PersistenceGuaranteed || FlyingSkillMirror.CanMirror;
 
-        public static void AddFlapXP(Player player)
+        /// <summary>The worn tier's <c>SkillXpMultiplier</c> scales both XP sources: the
+        /// Trainer Wings teach faster than the rest.</summary>
+        public static void AddFlapXP(Player player, string wingsName)
         {
             if (player == null || SkillType == Skills.SkillType.None || !XpWillStick) return;
 
-            float xp = ModConfig.SkillXpPerFlap.Value;
+            float xp = ModConfig.SkillXpPerFlap.Value * ModConfig.GetTier(wingsName).SkillXpMultiplier.Value;
             if (xp > 0f) player.RaiseSkill(SkillType, xp);
         }
 
-        public static void AccumulateGlideXP(Player player, bool gliding, float deltaTime)
+        public static void AccumulateGlideXP(Player player, bool gliding, string wingsName, float deltaTime)
         {
             if (!gliding || player == null || SkillType == Skills.SkillType.None || !XpWillStick) return;
 
@@ -298,7 +300,7 @@ namespace WingsoftheValkyrie
             if (_glideSeconds < 1f) return;
             _glideSeconds -= 1f;
 
-            float xp = ModConfig.SkillXpPerGlideSecond.Value;
+            float xp = ModConfig.SkillXpPerGlideSecond.Value * ModConfig.GetTier(wingsName).SkillXpMultiplier.Value;
             if (xp > 0f) player.RaiseSkill(SkillType, xp);
         }
     }

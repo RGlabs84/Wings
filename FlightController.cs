@@ -51,7 +51,7 @@ namespace WingsoftheValkyrie
                     if (isLocal)
                     {
                         UpdateLocalGlide(__instance, vfx, wingsName);
-                        FlyingSkill.AccumulateGlideXP(__instance, vfx.IsGlidingLocal, Time.deltaTime);
+                        FlyingSkill.AccumulateGlideXP(__instance, vfx.IsGlidingLocal, wingsName, Time.deltaTime);
                         FlightLog.Tick(__instance, vfx.IsGlidingLocal, wingsName, Time.deltaTime);
                     }
                     else ReadRemoteState(__instance, vfx);
@@ -72,6 +72,8 @@ namespace WingsoftheValkyrie
         {
             switch (wingsName)
             {
+                case WingsItem.TrainerName: return new Color(1f, 0.85f, 0.45f);
+                case WingsItem.CrudeName: return Color.green;
                 case WingsItem.TrollName: return Color.cyan;
                 case WingsItem.LoxName: return new Color(0.8f, 0.8f, 1f);
                 case WingsItem.DragonName: return new Color(0.8f, 0.1f, 1f);
@@ -127,7 +129,7 @@ namespace WingsoftheValkyrie
                     if (player.HaveStamina(staminaCost))
                     {
                         player.UseStamina(staminaCost);
-                        FlyingSkill.AddFlapXP(player);
+                        FlyingSkill.AddFlapXP(player, wingsName);
                         FlightLog.NoteFlap();
                         vfx.TriggerFlap();
                         vfx.WantsToFlap = true;

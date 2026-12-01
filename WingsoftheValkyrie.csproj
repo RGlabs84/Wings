@@ -3,18 +3,20 @@
     <TargetFramework>net48</TargetFramework>
     <AssemblyName>WingsoftheValkyrie</AssemblyName>
     <Description>Valheim Wings of the Valkyrie Mod</Description>
-    <Version>2.2.0</Version>
+    <Version>2.3.0</Version>
     <!-- Gale test-profile deploy, OFF by default. Build with -p:DeployToGale=true to opt in.
          It is off because the test rig has ONE deploy owner at a time, and client and server must
          land together: a client carrying this mod cannot even connect to a server without it
          (ServerSync ModRequired), and a DLL rewritten under a launching client has already
          hard-crashed Valheim here with a Mono SIGABRT. An automatic copy on every Release build
          is exactly the second writer that rule exists to prevent.
-         NEVER point this at "Wonderland Client" or "Wonderland ADMINing": those are live server
-         profiles, and this mod's builds are not always network-compatible with what they run. -->
+         NEVER point this at "Wonderland Client", "Wonderland ADMINing" or any other live server's
+         profile: this mod's builds are not always network-compatible with what a server runs.
+         Another profile: -p:GaleTestProfile=Name. -->
     <DeployToGale Condition="'$(DeployToGale)' == ''">false</DeployToGale>
-    <GaleProfiles>$(HOME)/.local/share/com.kesomannen.gale/valheim/profiles</GaleProfiles>
-    <GaleTestProfile>Test-icles</GaleTestProfile>
+    <GaleProfiles Condition="'$(GaleProfiles)' == '' AND '$(OS)' == 'Windows_NT'">$(APPDATA)/com.kesomannen.gale/valheim/profiles</GaleProfiles>
+    <GaleProfiles Condition="'$(GaleProfiles)' == ''">$(HOME)/.local/share/com.kesomannen.gale/valheim/profiles</GaleProfiles>
+    <GaleTestProfile Condition="'$(GaleTestProfile)' == ''">Test-icles</GaleTestProfile>
     <GalePackagePath>BepInEx/plugins/Wubarrk-Wings_of_the_Valkyrie</GalePackagePath>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <LangVersion>latest</LangVersion>
@@ -22,9 +24,17 @@
          does not opt into them, so the annotations are inert and their warning is noise. -->
     <Nullable>disable</Nullable>
     <NoWarn>$(NoWarn);CS8632</NoWarn>
+    <!-- Studio rule (owner, 2026-11-20): the package ships the PDB that matches the DLL, with no
+         path of the build machine in either. PathMap covers the project, ../libs-Tools (ServerSync.cs
+         is compiled from there) and the NuGet root. SourceLink stays off: it embeds the home path. -->
+    <DebugType>portable</DebugType>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=WingsoftheValkyrie,$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/../libs-Tools'))=libs-Tools,$(NuGetPackageRoot)=nuget/</PathMap>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
   </PropertyGroup>
 
-  <!-- ALL reference assemblies come from the SHARED c:\WubarrkCODING\libs-Tools folder, never from a per-project
+  <!-- ALL reference assemblies come from the SHARED c:\WubarrkCODING\ValheimMods\libs-Tools folder, never from a per-project
        libs\ copy. That is the standing rule across every mod in this solution root. -->
   <ItemGroup>
     <Reference Include="BepInEx">
@@ -86,6 +96,10 @@
     <Compile Remove="tests/**" />
     <None Remove="tests/**" />
     <EmbeddedResource Remove="tests/**" />
+    <!-- tools/ holds the in-game test driver, a plugin of its own that never ships. -->
+    <Compile Remove="tools/**" />
+    <None Remove="tools/**" />
+    <EmbeddedResource Remove="tools/**" />
   </ItemGroup>
 
   <!-- Config sync + the client/server version handshake, in place of Jotunn's config manager
@@ -106,13 +120,13 @@
       <GaleTestTarget>$(GaleProfiles)/$(GaleTestProfile)/$(GalePackagePath)</GaleTestTarget>
       <GalePackageStage>$(ProjectDir)HexiumDist/gale-package/Wubarrk-Wings_of_the_Valkyrie</GalePackageStage>
     </PropertyGroup>
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ProjectDir)HexiumDist/WingsoftheValkyrie/plugins" />
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb" DestinationFolder="$(ProjectDir)HexiumDist/WingsoftheValkyrie/plugins" />
 
     <!-- The complete Gale/Hexium package folder, staged in the repo rather than pushed into a
          profile. This is what a deploy should copy wholesale: every other Wubarrk package in the
          test profile carries manifest/icon/README/CHANGELOG/LICENSE beside its DLL, and a bare
          DLL leaves Gale with nothing to identify the package by. -->
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GalePackageStage)" />
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb" DestinationFolder="$(GalePackageStage)" />
     <Copy SourceFiles="$(ProjectDir)HexiumDist/manifest.json;$(ProjectDir)HexiumDist/icon.png;$(ProjectDir)HexiumDist/README.md;$(ProjectDir)HexiumDist/CHANGELOG.md;$(ProjectDir)LICENSE.md"
           DestinationFolder="$(GalePackageStage)" />
     <Message Importance="high" Text="Staged Gale package at $(GalePackageStage)" />
@@ -122,7 +136,7 @@
     <Warning Text="Gale profile '$(GaleTestProfile)' not found under $(GaleProfiles) - skipping the test deploy."
              Condition="'$(DeployToGale)' == 'true' AND !Exists('$(GaleProfiles)/$(GaleTestProfile)')" />
     <MakeDir Directories="$(GaleTestTarget)" Condition="'$(DeployToGale)' == 'true' AND Exists('$(GaleProfiles)/$(GaleTestProfile)')" />
-    <Copy SourceFiles="$(GalePackageStage)/WingsoftheValkyrie.dll;$(GalePackageStage)/manifest.json;$(GalePackageStage)/icon.png;$(GalePackageStage)/README.md;$(GalePackageStage)/CHANGELOG.md;$(GalePackageStage)/LICENSE.md"
+    <Copy SourceFiles="$(GalePackageStage)/WingsoftheValkyrie.dll;$(GalePackageStage)/WingsoftheValkyrie.pdb;$(GalePackageStage)/manifest.json;$(GalePackageStage)/icon.png;$(GalePackageStage)/README.md;$(GalePackageStage)/CHANGELOG.md;$(GalePackageStage)/LICENSE.md"
           DestinationFolder="$(GaleTestTarget)" Condition="'$(DeployToGale)' == 'true' AND Exists('$(GaleProfiles)/$(GaleTestProfile)')" />
     <Message Importance="high" Text="Deployed to $(GaleTestTarget)" Condition="'$(DeployToGale)' == 'true' AND Exists('$(GaleProfiles)/$(GaleTestProfile)')" />
   </Target>

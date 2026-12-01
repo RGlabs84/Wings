@@ -461,9 +461,10 @@ namespace WingsoftheValkyrie
                 new Subject
                 {
                     FileName = "barrkbot_flight_tiers.json",
-                    Holds = "Time flown on each grade of wings per pilot -- crude, troll, lox and dragon -- and which biomes they have crossed.",
+                    Holds = "Time flown on each grade of wings per pilot -- trainer, crude, troll, lox and dragon -- and which biomes they have crossed.",
                     Fields = new[]
                     {
+                        new Field { Name = "tier_time_trainer_seconds", Value = s => Math.Round(s.TrainerSeconds, 1) },
                         new Field { Name = "tier_time_crude_seconds",  Value = s => Math.Round(s.CrudeSeconds, 1) },
                         new Field { Name = "tier_time_troll_seconds",  Value = s => Math.Round(s.TrollSeconds, 1) },
                         new Field { Name = "tier_time_lox_seconds",    Value = s => Math.Round(s.LoxSeconds, 1) },

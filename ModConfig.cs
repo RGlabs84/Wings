@@ -73,7 +73,7 @@ namespace WingsoftheValkyrie
         public static SyncedConfigEntry<float> FlightStatsWriteInterval { get; private set; }
         public static SyncedConfigEntry<float> FlightStatsReportInterval { get; private set; }
 
-        // Wing upgrades (shared across all four tiers)
+        // Wing upgrades (shared across every tier)
         public static SyncedConfigEntry<int> MaxQuality { get; private set; }
         public static SyncedConfigEntry<float> CeilingBonusPerLevel { get; private set; }
         public static SyncedConfigEntry<float> GlideSpeedBonusPerLevel { get; private set; }
@@ -85,7 +85,7 @@ namespace WingsoftheValkyrie
         public static SyncedConfigEntry<WingsSlotChoice> PreferredWingsSlot { get; private set; }
         public static SyncedConfigEntry<KeyboardShortcut> AlternateSlotKey { get; private set; }
 
-        /// <summary>Everything one tier's config section holds. Bundling it keeps the four
+        /// <summary>Everything one tier's config section holds. Bundling it keeps the tier
         /// sections from drifting apart: a stat added here has to be given to every tier.</summary>
         public sealed class TierConfig
         {
@@ -94,6 +94,7 @@ namespace WingsoftheValkyrie
             public SyncedConfigEntry<float> FlapForce;
             public SyncedConfigEntry<float> FlapStaminaCost;
             public SyncedConfigEntry<float> MinSkillToFlap;
+            public SyncedConfigEntry<float> SkillXpMultiplier;
 
             public SyncedConfigEntry<string> CraftingStation;
             public SyncedConfigEntry<int> MinStationLevel;
@@ -112,6 +113,7 @@ namespace WingsoftheValkyrie
             public SyncedConfigEntry<float> EitrRegenModifier;
         }
 
+        public static TierConfig Trainer { get; private set; }
         public static TierConfig Crude { get; private set; }
         public static TierConfig Troll { get; private set; }
         public static TierConfig Lox { get; private set; }
@@ -170,19 +172,36 @@ namespace WingsoftheValkyrie
             // MinStationLevel is load-bearing beyond the craft itself: upgrading to quality q
             // needs station level MinStationLevel + (q - 1). A workbench tops out at level 5 and
             // a Galdr table at 4, so a tier whose floor is too high has upgrades nobody can ever
-            // reach. Crude and Troll sit at 2 for exactly that reason (2 + 3 = 5).
+            // reach. Crude and Troll sit at 2 for exactly that reason (2 + 3 = 5); the Trainer
+            // sits at 1 (1 + 3 = 4).
+            //
+            // The Trainer is the entry tier, numbered "1a." so that no existing section had to be
+            // renamed -- renaming one would orphan every admin's values in it. It has no skill
+            // gate and teaches the skill twice as fast, and pays for that with the weakest flight
+            // and the dearest flaps of any tier.
+            Trainer = BindTier("1a. Trainer Wings",
+                ceiling: 90f, glide: 6f, flap: 9f, stamina: 20f, minSkill: 0f, xpMultiplier: 2f,
+                station: "piece_workbench", stationLevel: 1,
+                craft: "DeerHide:8,LeatherScraps:10,Feathers:10,Wood:10",
+                upgrade: "Feathers:10,LeatherScraps:8,DeerHide:4",
+                armor: 1f, armorPerLevel: 1f, weight: 3f, durability: 300f,
+                damageModifiers: "",
+                jump: -0.05f, run: 0f, sneak: 0f, eitr: 0f,
+                ranges: (rangeCeiling, rangeSpeed, rangeForce, rangeStamina, rangeSkillLevel, rangeLevel));
+
+            // Crude flies close to Troll but costs far more stamina per beat.
             Crude = BindTier("2. Crude Wings",
-                ceiling: 130f, glide: 8f, flap: 11f, stamina: 16f, minSkill: 0f,
+                ceiling: 145f, glide: 11f, flap: 13f, stamina: 18f, minSkill: 8f, xpMultiplier: 1f,
                 station: "piece_workbench", stationLevel: 2,
                 craft: "BronzeNails:10,DeerHide:10,LeatherScraps:20,TrollHide:5,Feathers:20",
                 upgrade: "Feathers:25,LeatherScraps:15,BronzeNails:8,TrollHide:6",
-                armor: 2f, armorPerLevel: 1f, weight: 4f, durability: 400f,
+                armor: 3f, armorPerLevel: 1f, weight: 4f, durability: 400f,
                 damageModifiers: "",
                 jump: -0.10f, run: 0f, sneak: 0f, eitr: 0f,
                 ranges: (rangeCeiling, rangeSpeed, rangeForce, rangeStamina, rangeSkillLevel, rangeLevel));
 
             Troll = BindTier("3. Troll Wings",
-                ceiling: 150f, glide: 12f, flap: 13f, stamina: 13f, minSkill: 15f,
+                ceiling: 150f, glide: 12f, flap: 13f, stamina: 13f, minSkill: 15f, xpMultiplier: 1f,
                 station: "piece_workbench", stationLevel: 2,
                 craft: "TrollHide:15,IronNails:10,Feathers:30",
                 upgrade: "Feathers:35,TrollHide:12,IronNails:10,Silver:5",
@@ -192,7 +211,7 @@ namespace WingsoftheValkyrie
                 ranges: (rangeCeiling, rangeSpeed, rangeForce, rangeStamina, rangeSkillLevel, rangeLevel));
 
             Lox = BindTier("4. Lox Wings",
-                ceiling: 190f, glide: 16f, flap: 16f, stamina: 10f, minSkill: 30f,
+                ceiling: 190f, glide: 16f, flap: 16f, stamina: 10f, minSkill: 30f, xpMultiplier: 1f,
                 station: "forge", stationLevel: 3,
                 craft: "LoxPelt:10,Silver:20,LinenThread:10,Feathers:30",
                 upgrade: "Feathers:40,LoxPelt:8,Silver:25,LinenThread:12",
@@ -205,7 +224,7 @@ namespace WingsoftheValkyrie
             // from CapeFeather, which ships {Fire, VeryWeak} -- so up to 2.0.4 the dragon wings
             // burned faster than bare skin. Nothing about them was ever meant to.
             Dragon = BindTier("5. Dragon Wings",
-                ceiling: 1300f, glide: 24f, flap: 20f, stamina: 7f, minSkill: 50f,
+                ceiling: 1300f, glide: 24f, flap: 20f, stamina: 7f, minSkill: 50f, xpMultiplier: 1f,
                 station: "piece_magetable", stationLevel: 1,
                 craft: "Feathers:40,Eitr:20,ScaleHide:10,DragonTear:2",
                 upgrade: "Feathers:50,Eitr:25,ScaleHide:12,DragonTear:1",
@@ -279,7 +298,7 @@ namespace WingsoftheValkyrie
 
         private static TierConfig BindTier(
             string section,
-            float ceiling, float glide, float flap, float stamina, float minSkill,
+            float ceiling, float glide, float flap, float stamina, float minSkill, float xpMultiplier,
             string station, int stationLevel, string craft, string upgrade,
             float armor, float armorPerLevel, float weight, float durability, string damageModifiers,
             float jump, float run, float sneak, float eitr,
@@ -295,6 +314,7 @@ namespace WingsoftheValkyrie
                 FlapForce = Bind(section, "FlapForce", flap, new ConfigDescription("Upward lift force when flapping, before skill and quality bonuses.", ranges.force)),
                 FlapStaminaCost = Bind(section, "FlapStaminaCost", stamina, new ConfigDescription("Stamina consumed per flap before skill and quality reductions.", ranges.stamina)),
                 MinSkillToFlap = Bind(section, "MinSkillToFlap", minSkill, new ConfigDescription("Valkyrie Flight level needed to flap these wings. Below it they still unfurl and glide, so the skill can always be earned. 0 = no requirement.", ranges.skill)),
+                SkillXpMultiplier = Bind(section, "SkillXpMultiplier", xpMultiplier, new ConfigDescription("Multiplies the Valkyrie Flight XP earned while flapping or gliding on these wings. 1 = the normal rate, 2 = twice as fast, 0 = these wings teach nothing.", new AcceptableValueRange<float>(0f, 5f))),
 
                 CraftingStation = Bind(section, "CraftingStation", station, "Prefab name of the crafting station."),
                 MinStationLevel = Bind(section, "MinStationLevel", stationLevel, new ConfigDescription("Minimum station level required to craft. Upgrading to quality q needs this + (q - 1), so raising it can put the top quality levels out of reach: a workbench stops at level 5, a forge at 7 and a Galdr table at 4.", ranges.level)),
@@ -322,6 +342,7 @@ namespace WingsoftheValkyrie
         {
             switch (wingsName)
             {
+                case WingsItem.TrainerName: return Trainer;
                 case WingsItem.TrollName: return Troll;
                 case WingsItem.LoxName: return Lox;
                 case WingsItem.DragonName: return Dragon;

@@ -1,282 +1,387 @@
-# Wings of the Valkyrie
-*By the grace of the Allfather, the skies of the Tenth World are no longer out of reach.*
+<!-- README schema v3 -->
+<!-- README schema v3.1 -->
+# 🪽 Wings of the Valkyrie
 
-**Wings of the Valkyrie** is a massive, physics-based flight overhaul for Valheim. Why trudge through the muddy swamps or sail across treacherous oceans when you can claim your birthright and take to the skies like a true Norse god?
+![ᛖ WINGS OF THE VALKYRIE · EARN THE SKY](https://img.shields.io/badge/WINGS_OF_THE_VALKYRIE-EARN_THE_SKY-1565c0?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAxM1YxTDUgNUw5IDFWMTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdlYWFkYyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+![VERSION · 2.3.0](https://img.shields.io/badge/VERSION-2.3.0-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
+![CLIENT + SERVER · REQUIRED ON BOTH](https://img.shields.io/badge/CLIENT_%2B_SERVER-REQUIRED_ON_BOTH-1f4e79?style=for-the-badge&labelColor=1b1b1b)
 
-Four craftable tiers of glowing runic wings await — and with **2.0.0**, flight stopped being a thing you craft and became a thing you learn. **2.0.1 finishes the thought.** The numbers printed on a set of wings are no longer what you get the moment you put them on; they are what **mastery** buys. A novice in Dragon wings is a novice. The sky is earned one wingbeat at a time — and now the mod keeps a **logbook** of every one of them.
+| 🪽 **5 tiers** | 🎓 **×2 XP** | 🏔️ **1300m** | 🔒 **Locked** |
+|:-:|:-:|:-:|:-:|
+| Meadows to Mistlands | on Trainer Wings | a master's sky | the server sets rules |
 
-**2.1.0 makes the wings themselves worth keeping.** They are no longer cape clones wearing a new icon — they are the mod's own items, with their own armour, their own resistances and their own **upgrade path**, and they no longer need Jotunn to exist.
+> *The Allfather does not hand out the sky. He lends you a frame of wood and deer hide, watches you fall off a hill, and waits to see whether you climb back up it.*
 
-**2.1.4 gives the skill its memory back.** From 2.1.0 to 2.1.2 the game quietly discarded your Valkyrie Flight level every time it loaded your character. It keeps it again — and if you lost one along the way, there is now a console command to put it back. **Update the server and every client together**: a 2.1.4 server will not let those three builds connect, because a client that is still deleting its own player's levels is not something a server can protect anyone from.
+### The wings are crafted. Flight is learned.
 
-**2.2.0 lets the wings ride as a trinket.** Valheim 1.0 gave every Viking a trinket slot, and the wings can live there now instead of on your back — which leaves the back free for a real cape. Whether they may is the **server's** call (`WingsSlot`: automatic, the player's choice, trinket only, or back only), and the wings carry their full armour and resistances in either slot. See *Where the Wings Go* below.
+Craft a pair of glowing runic wings, leap, and glide. Flap to climb, look down to dive, and raise a true Valheim skill with every beat.
 
----
-
-## ⚠️ Upgrading
-
-> **Your config upgrades itself — again.** The mod stamps a layout version on its config file and migrates old files on first launch, whether they come from 1.1.x, 2.0.0, or anywhere in between. Any setting still sitting at its old default moves to the new balance; anything you or your server admin actually changed is **kept exactly as you set it**. A backup is written beside the config before a single value is touched, and the log lists what moved and what stayed. No config deleting, no lost admin work.
->
-> **Coming from 1.1.x?** A 2.0.x client cannot join a 1.1.x server and vice versa — that is deliberate, since recipes, balance, and the skill all changed shape.
->
-> **Coming from 2.0.0?** Patch releases still talk to each other, so a 2.0.1 client will connect to a 2.0.0 server. It just won't fly by the same rules: the 2.0.1 balance knobs don't exist on a 2.0.0 server to be synced, so update both ends together if you want everyone earning the sky at the same rate.
->
-> **Coming from 2.1.x?** Nothing in your config changes and nothing on your character is touched; one new section, `[9. Wing Slot]`, appears at its default (`Auto`). A 2.1.6 client still connects to a 2.2.0 server — it simply keeps its wings on its back and logs one line about a setting it does not know — but update the two together anyway, as always. If your server should behave exactly as before, set `WingsSlot` to `BackOnly`.
-
-> **Coming from 2.0.2?** Nothing in your config changes, and a 2.0.3 client still connects to a 2.0.2 server. One behaviour does change: transforming some other back item into the wings through **AzuExtendedPlayerInventory's vanity slots** used to hand over real flight. It no longer does — flight comes from the wings you actually have equipped, and from nothing else. Real wings worn *underneath* a vanity cape still fly exactly as they always have.
->
-> **Coming from 2.0.3?** The boat fix is decided entirely on your own machine, so updating your game is enough — a 2.0.4 client behaves itself on a 2.0.2 or 2.0.3 server, with nothing to change at the server end. Shipmates still on an older build will keep opening their wings on the swell until they update too.
->
-> **Coming from 2.0.4?** Update the server and every client together — 2.1.0 will not talk to an older build. **Jotunn is no longer required**; you can remove it if nothing else on your list wants it. Coming straight here to 2.1.4, your wings, your Valkyrie Flight levels and your logbook all survive: the items keep their names and the skill keeps its identity, so nothing in your inventory or your save is touched. (If you have already been running 2.1.0, 2.1.1 or 2.1.2, read the next note.) Two config defaults move on their own — the Crude and Troll workbench requirement drops from level 3 to level 2, because upgrading needs a *higher* station than crafting and a workbench stops at level 5. If your admin had set those by hand, their values are kept as always.
->
-> **Coming from 2.1.0, 2.1.1 or 2.1.2?** Those three builds reset your **Valkyrie Flight** level every time they loaded your character — a check in the game drops any skill it does not recognise, and the patch that made this one recognisable left with Jotunn in 2.1.0. 2.1.4 fixes it. **Update the server and every client together:** a 2.1.4 server refuses those three builds outright, because your character file lives on your own machine and a server has no other way to stop a stale client from deleting your levels. Nothing in your config changes, and nothing else on your character was ever affected.
->
-> **Your lost level is handed back to you automatically, once, the first time you load in.** Nothing survives on the character itself, but the server still remembers what you had from the last time you flew, and 2.1.4 gives it back — with a message on screen, no commands and nothing to ask an admin for. It only ever raises a level, never lowers one, and it happens once per character. Anyone who *has* flown on a 2.1.0–2.1.2 client is past saving that way, because the server's record of them was overwritten too; `resetskill ValkyrieFlight` then `raiseskill ValkyrieFlight 86` puts them back by hand.
->
-> **Coming from 2.1.4?** The automatic restore was in that build and gave everyone nothing — the server lost its record of what each pilot had a moment after reading it, answered "never heard of you", and the game then counted the repair as done. 2.1.5 fixes the cause and **disregards every mark 2.1.4 left**, so if you were one of the pilots it shrugged at, your restore is owed again: **updating your own game is enough**, and it happens on your next login.
->
-> **Server admins:** the snapshot is taken the first time a 2.1.4 or newer server reads its flight registry, and written to `flight_skill_restore.dat` beside your export files. It is written once and never rewritten — **keep a copy.** Set `RestoreLostSkillLevels` to false if you would rather do it yourself.
+The numbers on a pair of wings are what **mastery** buys. A novice in Dragon Wings is still a novice.
 
 ---
 
-## 🦅 What Awaits in the Sky
+![ᛞ NEW IN 2.3.0 · THE TRAINER WINGS](https://img.shields.io/badge/NEW_IN_2.3.0-THE_TRAINER_WINGS-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
-- **The Valkyrie Flight skill:** Flap and glide to grow a true Valheim skill, right in your skills panel. The sky remembers your effort — veterans flap for **45% of the stamina**, strike the air with **+50% lift**, sink **60% slower** on the glide, and cut through the wind **35% faster**. And like every skill, death takes its tithe.
-- **Altitude is earned, not bought.** A tier's flight ceiling is what a **master** reaches. At skill 0 you get roughly a third of it, rising with every level. The Dragon wings that carry a veteran to 1300m will hold a beginner near 455m — put the hours in and the ceiling rises with you.
-- **The higher wings must be earned too.** Troll, Lox and Dragon wings refuse to *beat* until you have the Valkyrie Flight levels to command them (15, 30 and 50 by default). They will still unfurl and still glide, always — and gliding is exactly how the skill is earned, so no one is ever grounded, only slowed down.
-- **A logbook of your saga:** The mod quietly records every second you spend on the wing — time flown, distance, wingbeats, your highest altitude, your longest flight, your steepest stoop, which biomes you have crossed, and a fistful of stranger numbers besides. Read it in game with the `wov` console command. It lives on your character, so it travels with you.
-- **Four Tiers of Ascension:** From crude bronze-nailed hides to god-tier wings woven with Eitr and a dragon's grief. Each tier raises the lift, the glide, the ceiling and the stamina economy you can *grow into*.
-- **Wings that upgrade like the armour they are.** Every tier goes to **quality 4** at its crafting station, exactly as a chestpiece does. Upgrades are **deliberately expensive** — reaching quality 4 on Dragon wings costs 300 Feathers, 150 Eitr, 72 Scale Hide and 6 Dragon Tears on top of the craft — and they buy **armour first, flight second**: a fully upgraded pair is never a substitute for the tier above it.
-- **Real armour and real resistances.** The wings carry their own stats now instead of a cape's. Dragon wings are **very resistant to fire** — they were cloned from the Feather Cape, which is *weak* to it, so until now a dragon's wings burned faster than bare skin. Lox wings shrug off frost, Troll wings blunt a club, and every tier makes leaving the ground cheaper.
-- **Physics-Driven Flight:** Leap from a peak and jump again to unfurl your wings — the wind catches you instantly. Flap to climb, pitch your gaze downward to dive-bomb, level off to ride the glide. Land, swim, or step onto a ship's deck and the wings stow themselves.
-- **No Fall Damage While Gliding:** The wind never lets a winged Viking break on the stones. Open wings mean a safe landing, always.
-- **The Price of Flight:** The Allfather demands stamina. Every flap costs energy — higher tiers and higher skill both lighten the tribute, but the sky is never free.
-- **Breathtaking Runic Visuals:** An articulated draconic wing skeleton, procedurally generated in real-time, bound by a shimmering membrane of woven Norse runes. Runic energy bleeds from your wingtips into the wind — and every other player sees your wings beat exactly when yours do, fully synchronised in multiplayer.
-- **Hand-Forged Icons:** Every wing tier and the skill itself carries its own crafted sigil in your inventory. No more borrowed cape art.
-- **Server Admin Sovereignty:** Every stat, recipe, armour value, resistance, XP rate and bonus curve is server-enforced config. Admins rule the skies; clients cannot override.
-- **No Jotunn, no framework:** The wings, the recipes, the upgrade path, the Valkyrie Flight skill and the `wov` command are all registered against the game directly. One DLL, one dependency: BepInEx.
+**A fifth pair, made to learn on.**
 
-## 🕹️ How to Fly — the 60-Second Saga
+| You | It |
+|---|---|
+| 🟡 **craft Trainer Wings** | 8 Deer Hide, 10 Leather Scraps, 10 Feathers, 10 Wood, at a level 1 workbench |
+| 🪽 **flap them** | no Valkyrie Flight needed |
+| 🎓 **fly them** | earns the skill **×2** as fast |
+| 🟢 **wear Crude Wings** | stronger than before, **18** stamina a flap, Flight **8** to flap |
 
-1. **Craft wings and wear them** — on your back, or in your trinket slot (see *Where the Wings Go*).
-2. **Jump while airborne** to unfurl. Falling fast unfurls them on its own — the wind refuses to waste a Viking.
-3. **Jump again to flap** and climb. Each beat costs stamina — and the higher tiers will not beat at all until your Valkyrie Flight is high enough to command them.
-4. **Look down to dive** — the steeper your gaze, the faster you fall upon your enemies. Level your eyes to stretch the glide.
-5. **Touch ground, water, or a ship's deck** and the wings fold away.
+---
 
-Every flap and every second on the wind raises **Valkyrie Flight**. Fly often. Fly far. The sky keeps the ledger — and so, now, does your logbook.
+![ᚾ BEFORE YOU INSTALL · READ THIS](https://img.shields.io/badge/BEFORE_YOU_INSTALL-READ_THIS-b8860b?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxVjEzTTIgNUw4IDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q3YmM3OCIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
-> **Stuck with wings that won't beat?** Jump off something and glide. Glide time is the one thing that always pays, at every tier, at every level. That is the ladder: fall with style until you have earned the right to climb.
+| | If… | Then… |
+|---|---|---|
+| 🤝 | you play on a **server** | the server **and every player** need this mod at the same version. Others are refused. |
+| 🚪 | you join a server **without it** | you are refused. Keep a separate mod profile for such servers. |
+| 🟢 | you **already own Crude Wings** | they are now the new Crude: stronger, hungrier, and they need some skill to flap. Below it they still glide. |
+| 📜 | you **update** with an old config | values still at their old defaults move to the new ones; values you changed are kept. A backup is written first. |
+| 🎭 | you wear a **vanity costume** of the wings | a costume never flies. Real wings under a costume always do. |
+| 📦 | you wonder about **dependencies** | BepInEx only. Jotunn is not needed. |
 
-## 🛠️ The Wing Tiers & Crafting
-*(All values below are default settings. Server admins can customize every recipe and stat in the config.)*
+---
 
-### 📋 Crafting Quick Reference
+![ᚱ I · LEAP AND GLIDE](https://img.shields.io/badge/I-LEAP_AND_GLIDE-1565c0?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTDggNEwzIDdMOCAxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2VhYWRjIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
 
-| Tier | Wings | Station | Flap needs | Recipe Ingredients |
-| :--- | :--- | :--- | :--- | :--- |
-| 🟢 **Tier 1** | **Crude Wings** | Workbench (Lvl 2) | — | 10× Bronze Nails, 10× Deer Hide, 20× Leather Scraps, 5× Troll Hide, 20× Feathers |
-| 🔵 **Tier 2** | **Troll Hide Wings** | Workbench (Lvl 2) | Flight **15** | 15× Troll Hide, 10× Iron Nails, 30× Feathers |
-| ⚪ **Tier 3** | **Lox Feathered Cloak** | Forge (Lvl 3) | Flight **30** | 10× Lox Pelt, 20× Silver, 10× Linen Thread, 30× Feathers |
-| 🟣 **Tier 4** | **Dragon Valkyrie Wings** | Galdr Table (Lvl 1) | Flight **50** | 40× Feathers, 20× Eitr, 10× Scale Hide, 2× Dragon Tears |
+**Jump in mid-air and the wind takes you.**
 
-### 📈 What Each Tier Is Worth — Novice vs Master
+| You | It |
+|---|---|
+| 🦅 **jump while airborne** | unfurls the wings; falling fast does it for you |
+| 🪽 **jump again** | one flap, one climb, a price in stamina |
+| 👇 **look down** | dive; level out to stretch the glide |
+| 🛬 **touch ground, water or a deck** | the wings fold away |
+| 🛡️ **come down with wings open** | no fall damage |
+| 🎮 **play on a gamepad** | its jump button works the same, with your own rebinding |
 
-Every number below is a range, because every number now depends on you. The left value is a brand-new flier at **Valkyrie Flight 0**; the right is a **master at 100**. *Any* tier can be glided at any level — the requirement above is only for flapping.
+<details>
+<summary>📖 <b>Read the saga</b> — what you see, and what everyone else sees</summary>
 
-| Tier | Flight Ceiling | Glide Speed | Flap Lift | Stamina / Flap |
-| :--- | :--- | :--- | :--- | :--- |
-| 🟢 Crude | 46m → **130m** | 8 → **10.8** | 11 → **16.5** | 16 → **7.2** |
+An articulated draconic wing skeleton is built in real time, with a membrane of woven runes between its bones and runic light trailing from the tips. Other players see your wings open and beat when yours do.
+
+**Aboard a ship** a swell dropping the deck does not open your wings, and taking the rudder does not either. A jump from your own longship still takes off.
+
+</details>
+
+---
+
+![ᛒ II · FIVE TIERS](https://img.shields.io/badge/II-FIVE_TIERS-1565c0?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxVjEzTTMgMUw4IDRMMyA3TDggMTBMMyAxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2VhYWRjIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
+
+**Start in the Meadows. End above the clouds.**
+
+| Wings | Bench | Flap needs | Armour (q1 → q4) |
+|---|---|---|---|
+| 🟡 **Trainer** | Workbench 1 | — | 1 → **4** |
+| 🟢 **Crude** | Workbench 2 | **8** | 3 → **6** |
+| 🔵 **Troll** | Workbench 2 | **15** | 4 → **10** |
+| ⚪ **Lox** | Forge 3 | **30** | 7 → **16** |
+| 🟣 **Dragon** | Galdr Table 1 | **50** | 10 → **22** |
+
+**Any pair can be glided at any skill.** The requirement is only for flapping, and gliding is what earns it.
+
+<details>
+<summary>📖 <b>Read the saga</b> — recipes, upgrades and benches</summary>
+
+| Wings | Craft | Each quality level | All upgrades together |
+|---|---|---|---|
+| 🟡 Trainer | 8 Deer Hide, 10 Leather Scraps, 10 Feathers, 10 Wood | 10 Feathers, 8 Leather Scraps, 4 Deer Hide | 60 / 48 / 24 |
+| 🟢 Crude | 10 Bronze Nails, 10 Deer Hide, 20 Leather Scraps, 5 Troll Hide, 20 Feathers | 25 Feathers, 15 Leather Scraps, 8 Bronze Nails, 6 Troll Hide | 150 / 90 / 48 / 36 |
+| 🔵 Troll | 15 Troll Hide, 10 Iron Nails, 30 Feathers | 35 Feathers, 12 Troll Hide, 10 Iron Nails, 5 Silver | 210 / 72 / 60 / 30 |
+| ⚪ Lox | 10 Lox Pelt, 20 Silver, 10 Linen Thread, 30 Feathers | 40 Feathers, 8 Lox Pelt, 25 Silver, 12 Linen Thread | 240 / 48 / 150 / 72 |
+| 🟣 Dragon | 40 Feathers, 20 Eitr, 10 Scale Hide, 2 Dragon Tears | 50 Feathers, 25 Eitr, 12 Scale Hide, 1 Dragon Tear | 300 / 150 / 72 / 6 |
+
+The last column is the total for taking a fresh pair to the highest quality, in the same order as the column before it. Quality needs a higher bench, one level per step: Trainer Workbench **4** · Crude Workbench **5** · Troll Workbench **5** · Lox Forge **6** · Dragon Galdr Table **4**.
+
+A fully upgraded pair adds **+24% ceiling, +15% glide speed, +15% lift and −18% stamina a flap**. That is worth having and well short of the next tier. Upgrades buy **armour first, flight second**.
+
+</details>
+
+---
+
+![ᛊ III · VALKYRIE FLIGHT](https://img.shields.io/badge/III-VALKYRIE_FLIGHT-1565c0?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNyAxTDIgNkw4IDhMMyAxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2VhYWRjIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
+
+**A real skill in your skills panel.** It grows by 0.4 XP a flap and 0.2 XP a second on the glide, **×2 on Trainer Wings**.
+
+| At skill 100 | You get |
+|---|---|
+| 💨 **flap stamina** | −55% |
+| 🪽 **flap lift** | +50% |
+| 🪂 **glide sink** | −60% (2.5 → 1 m/s) |
+| ⚡ **glide speed** | +35% |
+| 🏔️ **ceiling** | all of it, up from 35% at level 0 |
+
+<details>
+<summary>📖 <b>Read the saga</b> — death, diving and the ceiling</summary>
+
+**Altitude is earned.** The tier sets your ceiling at mastery; your level decides how much of it is yours today.
+
+**Gliding always works**, at every tier and level, so nobody is ever stuck. **Diving is untouched by skill**: pointing yourself at the ground is intent.
+
+**Death docks the skill** like any other.
+
+</details>
+
+---
+
+![ᚨ IV · YOUR FLIGHT LOGBOOK](https://img.shields.io/badge/IV-YOUR_FLIGHT_LOGBOOK-1565c0?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTTMgMUw4IDVNMyA1TDggOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2VhYWRjIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
+
+**Every second on the wing is written down. Type `wov log`.**
+
+| It keeps | For example |
+|---|---|
+| 📏 **totals** | time flown, distance, flights, wingbeats |
+| 🏆 **records** | highest, longest, fastest, steepest dive |
+| 🌙 **oddities** | night flying, stamina run dry mid-air, where you land, biomes crossed |
+| 🪽 **tiers** | time spent on each grade of wings |
+
+The saga lives on your character, so it travels across worlds and servers.
+
+<details>
+<summary>📖 <b>Read the saga</b> — server statistics and BarrkBOT</summary>
+
+Flight happens on your own machine, so your game sends its totals to the server about once a minute. The server writes them to `BepInEx/config/WingsOfTheValkyrie/barrkbot_flight.json` and the files beside it, which is what lets **BarrkBOT** answer flight questions on Discord.
+
+Set `PublishFlightStats` to off on your own machine to keep your logbook to yourself. The numbers are whatever each client reports: fine among friends, not proof of anything.
+
+</details>
+
+---
+
+![ᛜ V · BACK OR TRINKET](https://img.shields.io/badge/V-BACK_OR_TRINKET-1565c0?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxTDkgN0w1IDEzTDEgN1oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdlYWFkYyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+
+**Wear a real cape too, if the server allows it.**
+
+| `WingsSlot` | When you equip wings |
+|---|---|
+| `Auto` *(default)* | your back, unless a cape is there and the trinket slot is free |
+| `Either` | you choose: `wov slot back` or `wov slot trinket`, or hold Left Shift |
+| `TrinketOnly` | the trinket slot |
+| `BackOnly` | your back |
+
+<details>
+<summary>📖 <b>Read the saga</b> — same wings in either slot</summary>
+
+Armour, resistances, worn perks, wear and flight are the same in both slots. A pair remembers where it was worn, and you only wear one pair at a time.
+
+If the rule changes while you play, wings in a forbidden slot move the next time you are on the ground, never in mid-air. With AzuExtendedPlayerInventory they show in whichever of its slots they occupy.
+
+</details>
+
+---
+
+![ᛉ VI · THE SERVER IS LAW](https://img.shields.io/badge/VI-THE_SERVER_IS_LAW-1565c0?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxM1YxTTUgNkwxIDJNNSA2TDkgMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2VhYWRjIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
+
+**The server sets the rules. Its admins hold the keys.**
+
+| The law | What it means |
+|---|---|
+| 🔒 **Locked from the start** | only admins change synced settings |
+| 📜 **The server's numbers win** | every tier, recipe, resistance and XP rate |
+| ⚡ **Live** | changes reach connected players and wings already forged |
+| 🧱 **No free wings** | a bench name the game does not know turns that recipe off and says so in the log |
+
+---
+
+![ᛃ THE LEDGER · NOVICE → MASTER](https://img.shields.io/badge/THE_LEDGER-NOVICE_%E2%86%92_MASTER-3d3d3d?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNCAyTDEgNUw0IDhNNiA2TDkgOUw2IDEyIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NDk0OTQiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)
+
+**Left of the arrow is skill 0, right is skill 100**, before any upgrades.
+
+| Wings | Ceiling | Glide speed | Flap lift | Stamina a flap |
+|---|---|---|---|---|
+| 🟡 Trainer | 32m → **90m** | 6 → **8.1** | 9 → **13.5** | 20 → **9** |
+| 🟢 Crude | 51m → **145m** | 11 → **14.9** | 13 → **19.5** | 18 → **8.1** |
 | 🔵 Troll | 53m → **150m** | 12 → **16.2** | 13 → **19.5** | 13 → **5.9** |
 | ⚪ Lox | 67m → **190m** | 16 → **21.6** | 16 → **24** | 10 → **4.5** |
 | 🟣 Dragon | 455m → **1300m** | 24 → **32.4** | 20 → **30** | 7 → **3.2** |
 
-Level glide sink follows the same rule: **2.5 m/s** when you start, **1.0 m/s** once you have mastered it — the difference between a hop and a crossing.
+<details>
+<summary>🛡️ <b>Resistances and worn perks</b> — 🟩 in your favour, each square 5%</summary>
 
-Every flight number above is for **quality 1** wings. A fully upgraded pair adds **+24% ceiling, +15% glide speed, +15% flap lift and −18% stamina per flap** on top — noticeable, and deliberately nowhere near the jump to the next tier.
+| Wings | Resists | Jump | Run | Sneak | Eitr regen |
+|---|---|---|---|---|---|
+| 🟡 Trainer | — | 🟩 **-5%** | ⬜ | ⬜ | ⬜ |
+| 🟢 Crude | — | 🟩🟩 **-10%** | ⬜ | ⬜ | ⬜ |
+| 🔵 Troll | blunt: slightly resistant | 🟩🟩🟩 **-15%** | 🟩 **-5%** | 🟩🟩🟩 **-15%** | ⬜ |
+| ⚪ Lox | frost: resistant | 🟩🟩🟩🟩 **-20%** | 🟩🟩 **-10%** | ⬜ | ⬜ |
+| 🟣 Dragon | fire: very resistant<br>frost: resistant | 🟩🟩🟩🟩🟩 **-25%** | 🟩🟩🟩 **-15%** | 🟩🟩 **-10%** | 🟩🟩 **+10%** |
 
----
-
-### 🛡️ Armour, Resistances & Upgrades
-
-The wings are the mod's own items now, not capes wearing new art, and they carry their own stats. Each tier upgrades to **quality 4** at its crafting station like any piece of armour — and the upgrades are **meant to hurt**.
-
-| Tier | Armour (q1 → q4) | Resistances | Worn perks |
-| :--- | :--- | :--- | :--- |
-| 🟢 Crude | 2 → **5** | — | Jump stamina −10% |
-| 🔵 Troll | 4 → **10** | Blunt: slightly resistant | Jump −15%, Run −5%, Sneak −15% |
-| ⚪ Lox | 7 → **16** | Frost: resistant | Jump −20%, Run −10% |
-| 🟣 Dragon | 10 → **22** | **Fire: very resistant**, Frost: resistant | Jump −25%, Run −15%, Sneak −10%, Eitr regen +10% |
-
-> **The dragon does not burn.** Every tier was cloned from a vanilla cape, and the Dragon wings came from the Feather Cape — which ships a **Fire: very weak** modifier. So up to 2.0.4, the wings of a dragon made you burn *faster*. They are very resistant to fire now, as they always should have been.
-
-**Upgrade costs.** Valheim charges *(quality − 1) ×* the per-level amount, so each step up costs more than the last. The right-hand column is the total for taking a fresh pair all the way to quality 4 — on top of the craft.
-
-| Tier | Per quality level | Total to reach quality 4 | Station needed at q4 |
-| :--- | :--- | :--- | :--- |
-| 🟢 Crude | 25× Feathers, 15× Leather Scraps, 8× Bronze Nails, 6× Troll Hide | 150 / 90 / 48 / 36 | Workbench **5** |
-| 🔵 Troll | 35× Feathers, 12× Troll Hide, 10× Iron Nails, 5× Silver | 210 / 72 / 60 / 30 | Workbench **5** |
-| ⚪ Lox | 40× Feathers, 8× Lox Pelt, 25× Silver, 12× Linen Thread | 240 / 48 / 150 / 72 | Forge **6** |
-| 🟣 Dragon | 50× Feathers, 25× Eitr, 12× Scale Hide, 1× Dragon Tear | 300 / 150 / 72 / **6 Dragon Tears** | Galdr Table **4** |
-
-Upgrading demands a *higher* station than crafting — one level per quality step. That is why Crude and Troll wings ask for a level 2 workbench rather than level 3: a workbench tops out at level 5, and a floor of 3 would have put quality 4 permanently out of reach. Every one of these numbers is config.
+</details>
 
 ---
 
-### 🎒 Where the Wings Go — Back or Trinket
+![ᚠ THE TOOLBOX · QUICK START · HOW-TO](https://img.shields.io/badge/THE_TOOLBOX-QUICK_START_%C2%B7_HOW--TO-1b1b1b?style=for-the-badge&labelColor=8b1e1e&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTTMgNUw4IDFNMyA5TDggNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZThjMzVhIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
 
-Valheim 1.0 added a **trinket slot** beside the cape slot. The wings can occupy either — and which one is a rule the **server** sets, because a pair worn as a trinket leaves the back free for a real cape, and whether a Feather Cape's slow fall or a Lox Cape's frost resistance may stack with wings is a balance decision, not a preference.
+**First ten minutes:** install on the server and every player → craft Trainer Wings → jump off a hill → jump again to flap → type `wov log`.
 
-| `WingsSlot` | What happens when you equip wings |
-| :--- | :--- |
-| `Auto` *(default)* | They go on your back — unless a cape is already there and the trinket slot is free, in which case they take the trinket slot and the cape stays. A trinket you are wearing is never displaced. |
-| `Either` | You choose. Set `PreferredWingsSlot` in your own config, or type `wov slot back` / `wov slot trinket` in the console (that also moves the pair you are wearing), or hold **Left Shift** (`AlternateSlotKey`) while equipping to send that one pair the other way. |
-| `TrinketOnly` | Always the trinket slot. |
-| `BackOnly` | Always your back — exactly how every version before 2.2.0 behaved. |
+| Command | What it does |
+|---|---|
+| `wov log` | totals and records |
+| `wov oddities` | the stranger corners |
+| `wov slot` | the slot rule and where your wings are |
+| `wov export` | writes the server statistics now |
+| `wov where` | shows where that file is |
 
-Whatever the slot, **the wings are the same wings**: same armour, same resistances, same worn perks, same flight. The game itself does not count armour or resistances from the trinket slot, nor wear it down in combat, so the mod adds all of that back there — Dragon wings resist fire as a trinket exactly as they do on your back, and take their share of the hits. A pair remembers the slot it was last worn in, so logging in puts them back where you had them; and you only ever wear one pair — wings going into one slot take any wings out of the other.
+<details>
+<summary>🛠️ <b>My wings will not flap</b></summary>
 
-If an admin changes the rule while you are playing, wings sitting in a slot the new rule forbids are moved the next moment you are on the ground — never in mid-air. With AzuExtendedPlayerInventory the wings show up in whichever of its slots they occupy, and dragging them onto its trinket cell or its back cell chooses that slot, exactly as a click would — the mod teaches it that the wings belong in either, wherever the server's rule allows.
+You are below that pair's skill requirement. Jump from somewhere high and glide: glide time always pays. Or go back to Trainer Wings, which ask for nothing.
 
-### 🦅 Tier Breakdown & Flight Stats
+</details>
 
-🟢 **Tier 1: Crude Wings**
-*Hides of the lowlands stretched over a bronze-nailed frame. Your first honest step into the sky.*
-- **Crafting Station:** Workbench (Level 2)
-- **Recipe:**
-  - 10× Bronze Nails
-  - 10× Deer Hide
-  - 20× Leather Scraps
-  - 5× Troll Hide
-  - 20× Feathers
-- **Flight Stats** *(novice → master)***:** Glide Speed: 8 → **10.8** | Flap Lift: 11 → **16.5** | Flight Ceiling: 46m → **130m** | Stamina: 16 → **7.2** per flap
-- **Armour:** 2 → **5** at quality 4 | **Worn:** jump stamina −10%
-- **Upgrade (per level):** 25× Feathers, 15× Leather Scraps, 8× Bronze Nails, 6× Troll Hide
-- **Flapping requires:** nothing. These are the wings that teach you.
+<details>
+<summary>🛠️ <b>Give or restore Valkyrie Flight levels</b></summary>
 
-🔵 **Tier 2: Troll Hide Wings**
-*Woven from the thick blue hide of trolls and riveted with iron, granting keener aerodynamics and a lighter burden.*
-- **Crafting Station:** Workbench (Level 2)
-- **Recipe:**
-  - 15× Troll Hide
-  - 10× Iron Nails
-  - 30× Feathers
-- **Flight Stats** *(novice → master)***:** Glide Speed: 12 → **16.2** | Flap Lift: 13 → **19.5** | Flight Ceiling: 53m → **150m** | Stamina: 13 → **5.9** per flap
-- **Armour:** 4 → **10** at quality 4 | **Resists:** blunt (slight) | **Worn:** jump −15%, run −5%, sneak −15%
-- **Upgrade (per level):** 35× Feathers, 12× Troll Hide, 10× Iron Nails, 5× Silver
-- **Flapping requires:** Valkyrie Flight **15**
+With cheats on (and admin on a server): `raiseskill ValkyrieFlight 40`. It **adds** levels, so to land on an exact number run `resetskill ValkyrieFlight` first. The name is one word.
 
-⚪ **Tier 3: Lox Feathered Cloak**
-*Heavy, powerful wings of lox pelt bound in silver and linen — massive lift fit for a fully armored warrior.*
-- **Crafting Station:** Forge (Level 3)
-- **Recipe:**
-  - 10× Lox Pelt
-  - 20× Silver
-  - 10× Linen Thread
-  - 30× Feathers
-- **Flight Stats** *(novice → master)***:** Glide Speed: 16 → **21.6** | Flap Lift: 16 → **24** | Flight Ceiling: 67m → **190m** | Stamina: 10 → **4.5** per flap
-- **Armour:** 7 → **16** at quality 4 | **Resists:** frost | **Worn:** jump −20%, run −10%
-- **Upgrade (per level):** 40× Feathers, 8× Lox Pelt, 25× Silver, 12× Linen Thread
-- **Flapping requires:** Valkyrie Flight **30**
+A level the server has on record as lost is handed back once, when you next load in (`RestoreLostSkillLevels`).
 
-🟣 **Tier 4: Dragon Valkyrie Wings**
-*Scale, Eitr, and the tears of a dragon, woven into dominion over the Tenth World.*
-- **Crafting Station:** Galdr Table (Level 1)
-- **Recipe:**
-  - 40× Feathers
-  - 20× Eitr
-  - 10× Scale Hide
-  - 2× Dragon Tears
-- **Flight Stats** *(novice → master)***:** Glide Speed: 24 → **32.4** | Flap Lift: 20 → **30** | Flight Ceiling: 455m → **1300m** *(Reach the World Tree — once you have earned it!)* | Stamina: 7 → **3.2** per flap
-- **Armour:** 10 → **22** at quality 4 | **Resists:** fire (very), frost | **Worn:** jump −25%, run −15%, sneak −10%, eitr regen +10%
-- **Upgrade (per level):** 50× Feathers, 25× Eitr, 12× Scale Hide, 1× Dragon Tear
-- **Flapping requires:** Valkyrie Flight **50**
+</details>
+
+<details>
+<summary>🛠️ <b>No skill gates at all</b></summary>
+
+On the server, set `CeilingAtNovice` to `1` and every tier's `MinSkillToFlap` to `0`.
+
+</details>
+
+<details>
+<summary>🛠️ <b>Install</b></summary>
+
+**With Gale:** install Wings of the Valkyrie; its dependency comes with it.
+
+**By hand:** install BepInExPack Valheim, then put `WingsoftheValkyrie.dll` in `BepInEx/plugins`.
+
+</details>
 
 ---
 
-## ⚔️ The Skill: Valkyrie Flight
+![ᚷ MULTIPLAYER · WHO NEEDS WHAT](https://img.shields.io/badge/MULTIPLAYER-WHO_NEEDS_WHAT-1f4e79?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAxTDkgMTNNOSAxTDEgMTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzgzOWRiNSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
-The sky is a harsh tutor, but a fair one. **Valkyrie Flight** grows from doing — 0.4 XP per flap, 0.2 XP per second on the glide — and pays you back at every level:
+| 🏰 The server | 🤝 Every player | 🧍 Single player |
+|---|---|---|
+| installs it and sets every rule | installs the same version | your own config file rules |
 
-| At skill 100 (scales linearly on the way up) | Default |
-| :--- | :--- |
-| Flap stamina cost | **−55%** |
-| Flap lift | **+50%** |
-| Glide sink rate (longer flights) | **−60%** |
-| Horizontal glide speed | **+35%** |
-| Flight ceiling | **×1.00** — from **×0.35** at level 0 |
-
-That last line is the heart of 2.0.1. Skill is no longer a bonus sprinkled on top of flight you already had; it is the thing that gives you the flight in the first place. The tier you wear sets your ceiling *at mastery*, and your level decides how much of that ceiling is actually yours today.
-
-**Two honest promises:** gliding always works, at every tier and every level — so the skill can always be earned. And diving is untouched by skill, because pointing yourself at the ground is intent, and the mountain does not care how practiced you are.
-
-Death docks the skill like any other; the Valkyries respect only the living. Every XP rate, gate and bonus curve lives in the config under **"6. Valkyrie Flight Skill"** and in each tier's own section.
-
-The skill answers to Valheim's own cheats as **`ValkyrieFlight`** — `raiseskill ValkyrieFlight 40`, `resetskill ValkyrieFlight` — and both commands offer it in tab completion. One word, no space: the console splits what you type on spaces and cannot be given a quoted name. `raiseskill` **adds** to your current level rather than setting it, so to land on an exact number, reset first and then raise. These are vanilla cheats and need what vanilla cheats need — cheats enabled, and admin on a server.
-
-If a level ever goes missing, the server hands it back on your next login — once per character, upward only. Your level is also **mirrored onto your character** alongside the flight logbook, where Valheim's skill loader cannot reach it, and the mod checks at startup that the patch keeping the skill is really attached. Neither is how the skill normally persists — they are there so that a future game update or a mod conflict cannot delete anyone's progress without saying so.
-
-## 📖 The Flight Logbook
-
-Your character keeps a saga of its own time in the air. Open the console and type:
-
-| Command | What it tells you |
-| :--- | :--- |
-| `wov log` | Time flown, distance, flights, wingbeats, and your records — highest altitude, longest flight, top speed, steepest stoop |
-| `wov oddities` | The stranger corners: hours flown by night, times you ran dry of stamina mid-air, times the wings refused you, where you tend to land, which biomes you have crossed, and how long you have spent in each tier of wings |
-| `wov export` | Writes the server's flight statistics file out now (on a server or a solo world) |
-| `wov where` | Tells you where that file lives |
-| `wov slot` | Reports the server's wing-slot rule, your own preference, and where your wings are right now; `wov slot back` or `wov slot trinket` sets the preference and, where the rule allows, moves the pair you are wearing |
-
-The logbook rides along in your character save, so it survives worlds, servers and reinstalls, and every player keeps their own. It is a record of what you did, nothing more — no cheat, no advantage. Switch it off with `EnableFlightLog` if you would rather not be counted at all.
-
-### 🐦 Server Statistics (and BarrkBOT)
-
-Everything the logbook measures is **client-side physics** — only your own game knows how long you glided or how high you got. So a server that wants to know its fliers has to be told: each client sends its running totals up to the server about once a minute, and the server writes them all into one file at
-
-```
-BepInEx/config/WingsOfTheValkyrie/barrkbot_flight.json
-```
-
-That file is what lets **BarrkBOT** answer "how long have I flown?" on Discord. It carries every player's time flown, distance, records and oddities, keyed by character with the display name inside, plus notes telling any reader what must *not* be done with the numbers (flight time is not playtime; flight distance shares no base with a sailing counter; the event counters must never be summed).
-
-- Don't want to be in it? Set **`PublishFlightStats`** to `false` on your own machine. You keep your logbook; the server just never hears about it.
-- Running the server? The same setting turns the whole export off, and `FlightStatsExportFolder` moves it — though moving it out of that folder is how you make the reader stop finding it, so leave it alone unless you know what is reading it.
-- The numbers are whatever each client reports. That is fine for a logbook among people who know each other; it is not evidence, and nothing should be built on it that needs to be.
-- **Everyone needs 2.0.1 for this.** A 2.0.0 client on a 2.0.1 server simply never reports and never appears in the file, quietly and with no error anywhere.
-
-## 📜 Config & Server Sync
-
-Everything binds to `BepInEx/config/wubarrk.wingsofthevalkyrie.cfg` — per-tier ceilings, glide speeds, flap forces, stamina costs, flap skill requirements, crafting stations, full recipes, **upgrade recipes, armour, resistances, weight, durability and worn stat modifiers**, the base sink and dive rates, the shared `[8. Wing Upgrades]` curve, and the entire skill section. All gameplay entries are **admin-only and server-enforced**: the server pushes its values to every client live, and non-admins cannot override them. Changes land on the wings **immediately** — an admin retuning armour or a server pushing its copy down does not need anyone to restart. If a `CraftingStation` is set to a prefab the game does not have — a typo, or a bench from a mod you no longer run — that tier simply cannot be crafted and the log names it; it never quietly becomes craftable with no bench at all. The `[0. Meta] ConfigVersion` line is the migration stamp — leave it be.
-
-Two entries are worth knowing by name. `DamageModifiers` takes `Type:Modifier` pairs — `Fire:VeryResistant,Frost:Resistant` — over the usual damage types and Valheim's own modifier names. `UpgradeRequirements` is charged **per quality level**, so `Feathers:25` means 25 feathers for quality 2, 50 for quality 3 and 75 for quality 4. Set `[8. Wing Upgrades] MaxQuality` to `1` to switch upgrading off entirely.
-
-Want the old 2.0.0 feel back? Set `CeilingAtNovice` to `1` and every tier's `MinSkillToFlap` to `0`, and altitude and flapping stop being gated entirely.
-
-`[9. Wing Slot] WingsSlot` is the server's rule for which slot the wings occupy (`Auto`, `Either`, `TrinketOnly`, `BackOnly`) and is synced like every other gameplay entry; the two beside it, `PreferredWingsSlot` and `AlternateSlotKey`, are each player's own and are not.
-
-The logbook section (`7. Flight Logbook`) is deliberately **not** server-synced. Whether your own flights are recorded and whether they are shared with the server are yours to decide, and where a server keeps its statistics file is a property of that machine rather than a rule of the game.
-
-## 📥 Installation
-
-**With Gale (recommended):** just install Wings of the Valkyrie — dependencies come with it.
-
-**Manual install:**
-1. Install **[BepInExPack Valheim](https://valheim.thunderstore.io/package/denikson/BepInExPack_Valheim/)**. That is the whole dependency list — **Jotunn is no longer required** as of 2.1.0, and can be removed if nothing else on your list wants it.
-2. Drop `WingsoftheValkyrie.dll` into `BepInEx/plugins`.
-3. Take to the skies!
-
-Every player and the server must run the **same** version, and this is enforced at the door rather than discovered later: a client carrying the mod is refused by a server without it, and a client without it is refused by a server that has it. If wings did somehow reach the ground on a server that lacked the mod, that server would delete them permanently — but the connect check means it never gets that far.
-
-<div align="center">
-  <i>Created with ❤️ by Wubarrk</i>
-</div>
+**Update the server and the players together.** Wings left on the ground of a server without the mod would be deleted, which is why the connection is checked first.
 
 ---
-join the Mists of Avalor Open BETA find it only on [Hexium](https://valheim.hexium.gg/mods/Wubarrk/Mists_of_Avalor_BETA)
-<br>
-<small>
 
-**License:** MIT — use, modify, and redistribute freely, including commercially; just keep the copyright notice. See `LICENSE.md` for the full text.
+![ᛗ COMPATIBILITY · OTHER MODS](https://img.shields.io/badge/COMPATIBILITY-OTHER_MODS-2e5e3a?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAxM1YxTDkgN005IDEzVjFMMSA3IiBmaWxsPSJub25lIiBzdHJva2U9IiM4Y2E2OTIiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)
 
-</small>
+| Mod | How they get on |
+|---|---|
+| **AzuExtendedPlayerInventory** | supported, trinket slot included; its vanity slots stay costumes |
+| **Backpack and equipment mods** | the shoulder-slot conflict is resolved |
+| **Capes** | with the wings as a trinket, a real cape can be worn alongside, where the server allows it |
+| **New Game+** | wings the game would refuse as a trinket go on your back instead |
+| **Jotunn** | not needed; keep it only if something else wants it |
+
+---
+
+![ᛚ SETTINGS · CONFIGURATION FILE](https://img.shields.io/badge/SETTINGS-CONFIGURATION_FILE-b8860b?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTDggNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDdiYzc4IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
+
+The file is `BepInEx/config/wubarrk.wingsofthevalkyrie.cfg`.
+
+<details>
+<summary>🪽 <b>Each tier's own section</b> — server-synced, one per pair of wings</summary>
+
+| Setting | What it does |
+|---|---|
+| `FlightCeiling` | ceiling at skill 100 |
+| `GlideSpeed` | horizontal glide speed |
+| `FlapForce` | lift per flap |
+| `FlapStaminaCost` | stamina per flap |
+| `MinSkillToFlap` | skill needed to flap |
+| `SkillXpMultiplier` | skill XP rate on this pair |
+| `CraftingStation` | which bench |
+| `MinStationLevel` | bench level to craft |
+| `CraftingRequirements` | recipe |
+| `UpgradeRequirements` | cost per quality level |
+| `Armor` | armour at quality 1 |
+| `ArmorPerLevel` | armour per quality level |
+| `Weight` | carry weight |
+| `MaxDurability` | durability |
+| `DamageModifiers` | resistances |
+| `JumpStaminaModifier` | jump stamina while worn |
+| `RunStaminaModifier` | run stamina while worn |
+| `SneakStaminaModifier` | sneak stamina while worn |
+| `EitrRegenModifier` | eitr regeneration while worn |
+
+</details>
+
+<details>
+<summary>🔒 <b>Server-synced</b> — set on the server, locked to admins</summary>
+
+| Section | Setting | Default | What it does |
+|---|---|---|---|
+| 1. General | `LockConfiguration` | on | only admins change synced settings |
+| 1. General | `EnableMod` | on | the whole mod on or off |
+| 1. General | `GlobalWingSpan` | 1.0 | size of the drawn wings |
+| 1. General | `BaseGlideSinkRate` | 2.5 | sink speed of a level 0 glide |
+| 1. General | `MaxDiveSpeed` | 20 | speed of a full dive |
+| 6. Valkyrie Flight Skill | `XpPerFlap` | 0.4 | skill XP per flap |
+| 6. Valkyrie Flight Skill | `XpPerGlideSecond` | 0.2 | skill XP per second gliding |
+| 6. Valkyrie Flight Skill | `RestoreLostSkillLevels` | on | hand back a recorded lost level |
+| 6. Valkyrie Flight Skill | `StaminaReductionAtMax` | 0.55 | stamina saved at skill 100 |
+| 6. Valkyrie Flight Skill | `FlapPowerBonusAtMax` | 0.5 | extra lift at skill 100 |
+| 6. Valkyrie Flight Skill | `GlideSinkReductionAtMax` | 0.6 | slower sinking at skill 100 |
+| 6. Valkyrie Flight Skill | `GlideSpeedBonusAtMax` | 0.35 | extra glide speed at skill 100 |
+| 6. Valkyrie Flight Skill | `CeilingAtNovice` | 0.35 | share of the ceiling at skill 0 |
+| 8. Wing Upgrades | `MaxQuality` | 4 | highest upgrade level (1 = no upgrades) |
+| 8. Wing Upgrades | `CeilingBonusPerLevel` | 0.08 | ceiling per quality level |
+| 8. Wing Upgrades | `GlideSpeedBonusPerLevel` | 0.05 | glide speed per quality level |
+| 8. Wing Upgrades | `FlapForceBonusPerLevel` | 0.05 | lift per quality level |
+| 8. Wing Upgrades | `FlapStaminaReductionPerLevel` | 0.06 | stamina saved per quality level |
+| 9. Wing Slot | `WingsSlot` | Auto | which slot the wings may use |
+
+</details>
+
+<details>
+<summary>🖥️ <b>Local</b> — your own, never synced</summary>
+
+| Section | Setting | Default | What it does |
+|---|---|---|---|
+| 7. Flight Logbook | `EnableFlightLog` | on | keep your logbook |
+| 7. Flight Logbook | `PublishFlightStats` | on | send or export flight statistics |
+| 7. Flight Logbook | `FlightStatsExportFolder` | empty | where the server writes them |
+| 7. Flight Logbook | `FlightStatsWriteIntervalSeconds` | 60 | how often the server writes |
+| 7. Flight Logbook | `FlightStatsReportIntervalSeconds` | 60 | how often you report |
+| 9. Wing Slot | `PreferredWingsSlot` | Back | your slot, when the server lets you choose |
+| 9. Wing Slot | `AlternateSlotKey` | LeftShift | hold to use the other slot |
+
+</details>
+
+---
+
+![ᛟ CREDITS · THANK YOU](https://img.shields.io/badge/CREDITS-THANK_YOU-1b1b1b?style=for-the-badge&labelColor=c9a227&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMiAxM0w4IDZMNSAyTDIgNkw4IDEzIiBmaWxsPSJub25lIiBzdHJva2U9IiMxYjFiMWIiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)
+
+**Needs:** BepInExPack for Valheim · **Carries:** ServerSync by blaxxun · **License:** MIT, see `LICENSE.md`
+
+*Made by Wubarrk: [ravenirongames.com](https://ravenirongames.com/). Bug reports welcome on [Discord](https://discord.gg/GTTCnGS6Ym).*
+
+<details>
+<summary>ᛟ <b>The runes on this page</b> — every banner is sealed with one</summary>
+
+| Rune | Means | Seals |
+|---|---|---|
+| ![ᛖ Ehwaz](https://img.shields.io/badge/-EHWAZ-1565c0?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAxM1YxTDUgNUw5IDFWMTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdlYWFkYyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D) | the horse, movement | the name: wings that carry you |
+| ![ᛞ Dagaz](https://img.shields.io/badge/-DAGAZ-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D) | dawn, a new day | what is new |
+| ![ᚾ Nauthiz](https://img.shields.io/badge/-NAUTHIZ-b8860b?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxVjEzTTIgNUw4IDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q3YmM3OCIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D) | need, what must be | what you need to know first |
+| ![ᚱ Raidho](https://img.shields.io/badge/-RAIDHO-1565c0?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTDggNEwzIDdMOCAxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2VhYWRjIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | the ride, the road | flight |
+| ![ᛒ Berkano](https://img.shields.io/badge/-BERKANO-1565c0?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxVjEzTTMgMUw4IDRMMyA3TDggMTBMMyAxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2VhYWRjIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | the birch, growth | the five tiers |
+| ![ᛊ Sowilo](https://img.shields.io/badge/-SOWILO-1565c0?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNyAxTDIgNkw4IDhMMyAxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2VhYWRjIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | the sun, victory | the Valkyrie Flight skill |
+| ![ᚨ Ansuz](https://img.shields.io/badge/-ANSUZ-1565c0?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTTMgMUw4IDVNMyA1TDggOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2VhYWRjIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | Odin's word, a message | the logbook |
+| ![ᛜ Ingwaz](https://img.shields.io/badge/-INGWAZ-1565c0?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxTDkgN0w1IDEzTDEgN1oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdlYWFkYyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D) | the seed, a thing complete | back or trinket |
+| ![ᛉ Algiz](https://img.shields.io/badge/-ALGIZ-1565c0?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxM1YxTTUgNkwxIDJNNSA2TDkgMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2VhYWRjIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | the elk, protection | the server's authority |
+| ![ᛃ Jera](https://img.shields.io/badge/-JERA-3d3d3d?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNCAyTDEgNUw0IDhNNiA2TDkgOUw2IDEyIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NDk0OTQiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D) | the harvest, the year's reckoning | the ledger of numbers |
+| ![ᚠ Fehu](https://img.shields.io/badge/-FEHU-1b1b1b?style=for-the-badge&labelColor=8b1e1e&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTTMgNUw4IDFNMyA5TDggNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZThjMzVhIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | cattle, wealth earned | the toolbox |
+| ![ᚷ Gebo](https://img.shields.io/badge/-GEBO-1f4e79?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAxTDkgMTNNOSAxTDEgMTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzgzOWRiNSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D) | the gift, give and take | multiplayer |
+| ![ᛗ Mannaz](https://img.shields.io/badge/-MANNAZ-2e5e3a?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAxM1YxTDkgN005IDEzVjFMMSA3IiBmaWxsPSJub25lIiBzdHJva2U9IiM4Y2E2OTIiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D) | humankind, the folk | other mods |
+| ![ᛚ Laguz](https://img.shields.io/badge/-LAGUZ-b8860b?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTDggNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDdiYzc4IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | water, the flow | the settings |
+| ![ᛟ Othala](https://img.shields.io/badge/-OTHALA-1b1b1b?style=for-the-badge&labelColor=c9a227&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMiAxM0w4IDZMNSAyTDIgNkw4IDEzIiBmaWxsPSJub25lIiBzdHJva2U9IiMxYjFiMWIiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D) | the homestead, heritage | the credits |
+
+</details>

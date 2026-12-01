@@ -3,7 +3,7 @@ using HarmonyLib;
 namespace WingsoftheValkyrie
 {
     /// <summary>
-    /// Everything that identifies one tier of wings. The four instances in
+    /// Everything that identifies one tier of wings. The instances in
     /// <see cref="WingsItem.Tiers"/> are the single place a tier is described, so adding one
     /// means adding a row here and a config section, not editing five switch statements.
     /// </summary>
@@ -43,6 +43,7 @@ namespace WingsoftheValkyrie
 
     public static class WingsItem
     {
+        public const string TrainerName = "WingsOf_Trainer";
         public const string CrudeName = "WingsOf_Crude";
         public const string TrollName = "WingsOf_Troll";
         public const string LoxName = "WingsOf_Lox";
@@ -50,8 +51,11 @@ namespace WingsoftheValkyrie
 
         public static readonly WingsTier[] Tiers =
         {
+            new WingsTier(TrainerName, "CapeDeerHide", "Wings of the Valkyrie (Trainer)",
+                "Practice wings. They teach the sky twice as fast, but fly low and tire you quickly.", "wings_trainer.png"),
+
             new WingsTier(CrudeName, "CapeDeerHide", "Wings of the Valkyrie (Crude)",
-                "Basic crafted wings. Low flight ceiling.", "wings_crude.png"),
+                "Rough but capable wings. Every beat takes real effort.", "wings_crude.png"),
 
             new WingsTier(TrollName, "CapeTrollHide", "Wings of the Valkyrie (Troll)",
                 "Improved glide and lift.", "wings_troll.png"),
@@ -74,6 +78,7 @@ namespace WingsoftheValkyrie
         // WingsSlot -- so every "what is this player wearing" question below asks both slots. The
         // item's type stays Shoulder throughout: the slot is where the wings are worn, not what
         // they are, and the type is what the tooltip and every hash lookup here key on.
+        private static readonly int TrainerHash = TrainerName.GetStableHashCode();
         private static readonly int CrudeHash = CrudeName.GetStableHashCode();
         private static readonly int TrollHash = TrollName.GetStableHashCode();
         private static readonly int LoxHash = LoxName.GetStableHashCode();
@@ -99,6 +104,7 @@ namespace WingsoftheValkyrie
         /// <summary>Maps an item hash back to one of our wing prefab names, or null.</summary>
         public static string GetWingsNameFromHash(int hash)
         {
+            if (hash == TrainerHash) return TrainerName;
             if (hash == CrudeHash) return CrudeName;
             if (hash == TrollHash) return TrollName;
             if (hash == LoxHash) return LoxName;
@@ -116,6 +122,7 @@ namespace WingsoftheValkyrie
         {
             switch (wingsName)
             {
+                case TrainerName: return TrainerHash;
                 case CrudeName: return CrudeHash;
                 case TrollName: return TrollHash;
                 case LoxName: return LoxHash;

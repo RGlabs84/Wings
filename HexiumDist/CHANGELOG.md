@@ -1,5 +1,34 @@
 # Changelog
 
+## 2.3.0
+**The Trainer Wings arrive, and Crude Wings move up a step.** A fifth tier sits below Crude as the place to learn. **Update the server and every client together**: the minimum version a server accepts (`SyncFloor`) is now 2.3.0, because there is a new item an older client does not have.
+
+- **Trainer Wings** (`WingsOf_Trainer`): workbench level 1, 8 Deer Hide, 10 Leather Scraps, 10 Feathers and 10 Wood. No Valkyrie Flight needed to flap, and **double Valkyrie Flight XP** while worn. Weak flight to match: ceiling 90, glide 6, flap 9, 20 stamina per flap, armour 1.
+- **Crude Wings reworked:** ceiling 130 → 145, glide 8 → 11, flap 11 → 13, flap stamina 16 → 18, flap requirement 0 → Valkyrie Flight 8, armour 2 → 3. Recipe and station unchanged. **Pairs you already own become the new Crude.**
+- **New per-tier setting `SkillXpMultiplier`** (2 on Trainer, 1 elsewhere) and a new `[1a. Trainer Wings]` config section.
+- **Config migration to version 4:** Crude values still at an old default move to the new one; values you changed are kept. A backup is written beside the file first.
+- **Logbook:** time on Trainer wings is tracked and exported as `tier_time_trainer_seconds`.
+- **Trainer Wings icon.**
+- **Store page rebuilt** to the studio's README schema v3.1. The old "coming from version X" notes are gone from the page; this changelog holds that history.
+- **Compiled against the 1.0.32 client assemblies** (network version 42).
+- **The package now carries the matching debug symbols** (`WingsoftheValkyrie.pdb`), so an error in your log points at a line of code.
+
+## 2.2.3
+**One store page for every store.** The store page was rewritten to the new layout and is now the same on every store, and the website link now goes to https://ravenirongames.com/. No change to the mod: the DLL is the same as 2.2.2.
+
+## 2.2.2
+**Rebuilt for Valheim 1.0.21.** Nothing about the wings, the skill or the logbook changes; the number moves so a build made against 1.0.21 says so in the log. Update the server and the clients together as usual - the minimum version a server accepts (`SyncFloor`) stays 2.1.4, because nothing on the wire changed.
+
+- **Compiled against the 1.0.21 client and dedicated-server assemblies** (network version 41) and BepInExPack 5.4.2360. Every game reference resolves by exact signature against both, and the mod loads on the 1.0.21 Linux dedicated server with no error.
+- **Checked against what 1.0.21 changed.** `Player.Save` and `Player.Load` now append extra data at the end of the character; the skill mirror and the logbook only write and read `m_customData` in a prefix and a postfix, never by position, so they are unaffected. `InventoryGui.DoCrafting` changed only in how the upgrade roll is drawn; the slot-memory carry-over around an upgrade is untouched.
+- Website link moved to https://www.rossgilsonlabs.dev.
+
+## 2.2.1
+**Rebuilt for Valheim 1.0.16.** Nothing about the wings, the skill or the logbook changes; the number moves so a build made against 1.0.16 says so in the log. Update the server and the clients together as usual - the minimum version a server accepts (`SyncFloor`) stays 2.1.4, because nothing on the wire changed.
+
+- **Compiled against the 1.0.16 client and dedicated-server assemblies** and BepInEx 5.4.2350, unchanged. Every game reference resolves by exact signature against BOTH the 1.0.16 client and the 1.0.16 dedicated server (3,827 references, 45 Harmony targets, all resolved), and the mod loaded on the real 1.0.16 Linux dedicated server with no error: Valkyrie Flight registered as a skill, and all four wings forged and bound to their stations.
+- **1.0.16 removes only `ObjectDB.GetAllFoodItems()` and `ButtonSfx.Start()`** from the assembly this mod compiles against; the mod calls neither, so there is no source change and no behaviour change.
+
 ## 2.2.0
 **The wings can be worn as a trinket now, and the server decides whether they may.** Valheim 1.0 added a trinket slot beside the cape slot, and 2.1.6 recorded a decision to leave it alone. That decision is reversed: a new `[9. Wing Slot] WingsSlot` rule picks the slot, and a pair worn as a trinket leaves the back free for a real cape. Update the server and the clients together as usual; the minimum version a server accepts (`SyncFloor`) stays 2.1.4, because nothing on the wire changed - an older client keeps its wings on its back and logs one line about a config entry it does not know.
 

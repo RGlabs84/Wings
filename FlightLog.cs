@@ -339,6 +339,7 @@ namespace WingsoftheValkyrie
                       + (biomes.Count > 0 ? " (" + string.Join(", ", biomes.ToArray()) + ")" : ""));
 
             lines.Add("-- Time per tier --");
+            lines.Add("Trainer: " + FlightSaga.Duration(_saga.TrainerSeconds));
             lines.Add("Crude  : " + FlightSaga.Duration(_saga.CrudeSeconds));
             lines.Add("Troll  : " + FlightSaga.Duration(_saga.TrollSeconds));
             lines.Add("Lox    : " + FlightSaga.Duration(_saga.LoxSeconds));

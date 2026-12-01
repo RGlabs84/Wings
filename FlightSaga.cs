@@ -45,6 +45,7 @@ namespace WingsoftheValkyrie
         public double NightSeconds;
         public int BiomeMask;
 
+        public double TrainerSeconds;
         public double CrudeSeconds;
         public double TrollSeconds;
         public double LoxSeconds;
@@ -63,6 +64,7 @@ namespace WingsoftheValkyrie
         {
             switch (wingsName)
             {
+                case WingsItem.TrainerName: TrainerSeconds += seconds; break;
                 case WingsItem.TrollName: TrollSeconds += seconds; break;
                 case WingsItem.LoxName: LoxSeconds += seconds; break;
                 case WingsItem.DragonName: DragonSeconds += seconds; break;
@@ -97,6 +99,7 @@ namespace WingsoftheValkyrie
             Put(sb, "noSkill", SkillDenials);
             Put(sb, "night", NightSeconds);
             Put(sb, "biomes", BiomeMask);
+            Put(sb, "tTrainer", TrainerSeconds);
             Put(sb, "tCrude", CrudeSeconds);
             Put(sb, "tTroll", TrollSeconds);
             Put(sb, "tLox", LoxSeconds);
@@ -138,6 +141,7 @@ namespace WingsoftheValkyrie
                     case "noSkill": saga.SkillDenials = Long(raw); break;
                     case "night": saga.NightSeconds = Double(raw); break;
                     case "biomes": saga.BiomeMask = (int)Long(raw); break;
+                    case "tTrainer": saga.TrainerSeconds = Double(raw); break;
                     case "tCrude": saga.CrudeSeconds = Double(raw); break;
                     case "tTroll": saga.TrollSeconds = Double(raw); break;
                     case "tLox": saga.LoxSeconds = Double(raw); break;
